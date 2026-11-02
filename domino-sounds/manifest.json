@@ -1,0 +1,54 @@
+{
+  "sampleRate": 48000,
+  "channels": 1,
+  "peakNormalizedDbfs": -3,
+  "highpassHz": 150,
+  "note": "One clean contact click per file, trimmed to the transient with 1.5ms fade-in and short fade-out. Recorded real dominoes.",
+  "samples": [
+    {
+      "file": "domino-hit-01.wav",
+      "durationMs": 30,
+      "sourceLevelDbfs": -7.0
+    },
+    {
+      "file": "domino-hit-02.wav",
+      "durationMs": 30,
+      "sourceLevelDbfs": -2.8
+    },
+    {
+      "file": "domino-hit-03.wav",
+      "durationMs": 122,
+      "sourceLevelDbfs": -2.0
+    },
+    {
+      "file": "domino-hit-04.wav",
+      "durationMs": 48,
+      "sourceLevelDbfs": -8.3
+    },
+    {
+      "file": "domino-hit-05.wav",
+      "durationMs": 122,
+      "sourceLevelDbfs": -3.2
+    },
+    {
+      "file": "domino-hit-06.wav",
+      "durationMs": 46,
+      "sourceLevelDbfs": -13.5
+    },
+    {
+      "file": "domino-hit-07.wav",
+      "durationMs": 34,
+      "sourceLevelDbfs": -9.1
+    },
+    {
+      "file": "domino-hit-08.wav",
+      "durationMs": 46,
+      "sourceLevelDbfs": -9.0
+    },
+    {
+      "file": "domino-solo.wav",
+      "durationMs": 300,
+      "note": "single isolated domino with natural tail; use for a lone tap / first push"
+    }
+  ]
+}
