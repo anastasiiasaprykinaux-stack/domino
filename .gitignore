@@ -1,21 +1,43 @@
-# dependencies (restored with `npm install` from package-lock.json)
+# Dependencies (restore with `npm install` from package-lock.json)
 node_modules/
 
-# environment and secrets
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Temporary and scratch folders / files
+tmp/
+temp/
+.tmp/
+scratch/
+scratchpad/
+*.tmp
+*.bak
+__MACOSX/
+
+# Rollback backups of the working build (kept outside the repo)
+domino-build-backup-*/
+
+# Test builds and render output (reports/ stays tracked)
+domino-test-*/
+test-build*/
+renders/
+render-output*/
+
+# Local environment, credentials and tokens
 .env
 .env.*
 *.pem
 *.key
-
-# macOS / editors
-.DS_Store
-.vscode/
-.idea/
-*.swp
-
-# logs and temporary files
-*.log
-npm-debug.log*
-*.tmp
-*.bak*
-__MACOSX/
+*.token
+.npmrc
+.netrc
+.git-credentials
