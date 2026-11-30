@@ -1,0 +1,17 @@
+{
+  "name": "domino-wave-engine",
+  "version": "1.0.0",
+  "description": "3D domino engine of Domino Wave (three.js). Builds ../js/domino-app.js",
+  "main": "entry.js",
+  "scripts": {
+    "build": "esbuild entry.js --bundle --format=iife --global-name=DominoApp --minify --target=es2020 --outfile=../js/domino-app.js",
+    "test": "node tests/regression.mjs all"
+  },
+  "author": "Anastasiia Saprykina",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "esbuild": "^0.25.10",
+    "three": "^0.184.0"
+  },
+  "private": true
+}

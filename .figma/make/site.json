@@ -1,0 +1,18 @@
+{
+  "title": "Domino Wave — interactive 3D domino chain",
+  "description": "Domino Wave: an interactive 3D domino chain. Pick a pattern, push one tile and watch them all fall, or control it with hand gestures through your camera.",
+  "language": "en",
+  "icons": {
+    "icon": "/.figma/make/favicon.png"
+  },
+  "openGraph": {
+    "image": "/.figma/make/social-image.png"
+  },
+  "analytics": {
+    "googleAnalyticsId": "G-ZG41P84P4R"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": true
+  }
+}

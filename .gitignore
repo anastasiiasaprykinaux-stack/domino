@@ -1,43 +1,24 @@
-# Dependencies (restore with `npm install` from package-lock.json)
 node_modules/
-
-# OS and editor files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-*.swp
-*~
-
-# Logs
+dist/
+build/
+.cache/
+.env*
+.vite/
+vite.config.*.timestamp-*
+*.tsbuildinfo
+*-debug.log*
+logs/
 *.log
-npm-debug.log*
+.claude-replay.*
+.tmp-*
+/.figma/design-context/
 
-# Temporary and scratch folders / files
-tmp/
-temp/
-.tmp/
-scratch/
-scratchpad/
-*.tmp
-*.bak
-__MACOSX/
+# Platform-managed agentplat state, not project source. In the
+# client-initiated single-repo workspace layout (make's `Path: "."` spec) the
+# repo root IS the workspace root, so these land inside this repo rather than
+# beside it.
+/.plugins/
+/.opencode-skills/
 
-# Rollback backups of the working build (kept outside the repo)
-domino-build-backup-*/
-
-# Test builds and render output (reports/ stays tracked)
-domino-test-*/
-test-build*/
-renders/
-render-output*/
-
-# Local environment, credentials and tokens
-.env
-.env.*
-*.pem
-*.key
-*.token
-.npmrc
-.netrc
-.git-credentials
+# macOS
+.DS_Store

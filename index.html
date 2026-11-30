@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<link rel="icon" href="/favicon.ico?v=26" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=26">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=26">
+<link rel="manifest" href="/site.webmanifest?v=26">
+<meta name="theme-color" content="#F2F0EC">
+<meta name="apple-mobile-web-app-title" content="Domino Wave">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style id="preCss">
+/* preloader: a row of dominoes tips over, one after another, on the page colour — shown from the very first paint until the page's first frame is ready */
+#pre{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#F2F0EC;color:#5E5B55;font:500 14px/1.4 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.01em;transition:opacity .35s ease,visibility 0s linear .35s}
+#pre .w{display:flex;flex-direction:column;align-items:center;animation:plIn .4s ease .2s both}
+#pre .row{display:flex;gap:15px;height:46px;align-items:flex-end;margin-bottom:18px;animation:plrow 3.2s linear infinite}
+#pre i{display:block;width:8px;height:32px;border-radius:2.5px;background:#2A2825;transform-origin:100% 100%;animation:3.2s linear infinite}#pre i:nth-child(1){animation-name:plt0}#pre i:nth-child(2){animation-name:plt1}#pre i:nth-child(3){animation-name:plt2}#pre i:nth-child(4){animation-name:plt3}#pre i:nth-child(5){animation-name:plt4}#pre i:nth-child(6){animation-name:plt5}#pre i:nth-child(7){animation-name:plt6}
+#pre i:first-child{background:#F33D33}
+/*kf*/@keyframes plt0{0%,8%{transform:rotate(70deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}13.6%{transform:rotate(-4deg);animation-timing-function:ease-in-out}15%,94%{transform:rotate(0deg)}94.01%,100%{transform:rotate(70deg)}}@keyframes plt1{0%,15%{transform:rotate(70deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}20.6%{transform:rotate(-4deg);animation-timing-function:ease-in-out}22%,94%{transform:rotate(0deg)}94.01%,100%{transform:rotate(70deg)}}@keyframes plt2{0%,22%{transform:rotate(70deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}27.6%{transform:rotate(-4deg);animation-timing-function:ease-in-out}29%,94%{transform:rotate(0deg)}94.01%,100%{transform:rotate(70deg)}}@keyframes plt3{0%,29%{transform:rotate(70deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}34.6%{transform:rotate(-4deg);animation-timing-function:ease-in-out}36%,94%{transform:rotate(0deg)}94.01%,100%{transform:rotate(70deg)}}@keyframes plt4{0%,36%{transform:rotate(70deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}41.6%{transform:rotate(-4deg);animation-timing-function:ease-in-out}43%,94%{transform:rotate(0deg)}94.01%,100%{transform:rotate(70deg)}}@keyframes plt5{0%,43%{transform:rotate(70deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}48.6%{transform:rotate(-4deg);animation-timing-function:ease-in-out}50%,94%{transform:rotate(0deg)}94.01%,100%{transform:rotate(70deg)}}@keyframes plt6{0%,50%{transform:rotate(70deg);animation-timing-function:cubic-bezier(.2,.75,.3,1)}55.6%{transform:rotate(-4deg);animation-timing-function:ease-in-out}57%,94%{transform:rotate(0deg)}94.01%,100%{transform:rotate(70deg)}}@keyframes plrow{0%{opacity:0}6%,84%{opacity:1}94%,100%{opacity:0}}
+@keyframes plIn{from{opacity:0}to{opacity:1}}
+html.ready #pre,html.leave #pre{opacity:0;visibility:hidden;pointer-events:none}
+html.ready #pre i,html.ready #pre .row{animation:none}
+@media (prefers-reduced-motion:reduce){#pre i,#pre .row{animation:none}#pre i{transform:rotate(0deg)}#pre .row{opacity:1}#pre .w{animation:none}}
+</style>
+<script>try{if(!/[?&]shot(&|=|$)/.test(location.search)){var pq=location.search.match(/[?&]lang=(uk|en)/),pl=pq?pq[1]:(localStorage.getItem('domino.lang')||((navigator.language||'').toLowerCase().indexOf('uk')==0?'uk':'en')),pd=document.createElement('div');pd.id='pre';pd.setAttribute('role','status');pd.innerHTML='<div class="w"><div class="row" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><i style="--k:5"></i><i style="--k:6"></i></div><span>'+(pl=='uk'?'Розставляємо доміно…':'Setting up the dominoes…')+'</span></div>';document.documentElement.appendChild(pd)}}catch(e){}</script>
+<title>Галерея — Domino Wave</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Domino Wave">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dominowave.figma.site/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Domino Wave","url":"https://dominowave.figma.site/","description":"Domino Wave: an interactive 3D domino chain. Pick a pattern, push one tile and watch them all fall, or control it with hand gestures through your camera.","applicationCategory":"GameApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires WebGL; hand gestures need a camera","inLanguage":["en","uk"],"isAccessibleForFree":true,"author":{"@type":"Person","name":"Anastasiia Saprykina","jobTitle":"UI/UX designer","sameAs":["https://www.behance.net/N_S_","https://www.linkedin.com/in/anastasiiasaprykina/","https://www.instagram.com/polumiana_anastasiia/"]},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Seven patterns: heart, infinity, rainbow, spiral, flower, treble clef, line","Push one domino with the mouse, touch or a finger in front of the camera","Stop the wave with an open palm"]}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Literata:ital,opsz,wght@1,7..72,400;1,7..72,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Literata:ital,opsz,wght@1,7..72,400;1,7..72,500&display=swap" rel="stylesheet" /></noscript>
+<style>
+/* Tokens — colours from the v380 code; two typefaces only: gallery grotesk + italic serif accent */
+:root{
+  --bg:#F2F0EC; --ink:#2A2825; --ink-2:#5E5B55; --ink-3:#67635C; --pill-border:#0000001A; --pill-over:rgba(255,255,255,.9); --red:#F33D33;
+  --chip:#E5E2DD; --chip-hover:#DCD8D2; --surface:#FFFFFF; --tile:#F4F3F8; --beige:#D9CEC4;
+  --shadow-sm:0 1px 2px rgba(42,40,37,.06),0 1px 1px rgba(42,40,37,.04);
+  --shadow-card:0 24px 48px -24px rgba(56,44,30,.28),0 2px 6px rgba(56,44,30,.06);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:"Inter Tight",system-ui,sans-serif;
+  --serif:"Literata",Georgia,serif;
+  --page-margin:40px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+html{overflow:hidden;max-width:100%}   /* nothing may widen the page: on phones a wide carousel made the browser shrink-to-fit the whole layout */
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+button,a,.card,[role=button]{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:none}
+.fx:focus-visible{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ui{position:absolute;z-index:5}
+[hidden]{display:none!important}
+
+/* header */
+.top{left:var(--page-margin);right:var(--page-margin);top:28px;display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{width:40px;height:40px;display:block;flex:none}.mark svg{display:block}
+.brand b{display:block;font-weight:600;font-size:16px;letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
+.wm em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.01em;margin-left:.3em}
+.wm .ip{position:relative;display:inline-block}
+.wm .ip i{position:absolute;left:50%;top:.13em;width:.165em;height:.165em;margin-left:-.0825em;border-radius:50%;background:var(--red)}
+.wm .fl{display:inline-block;transform-origin:0 82%}.wm .n{transform:rotate(5deg)}.wm .o{transform:rotate(14deg);margin-right:.04em}
+.brand small{display:block;font-size:13px;color:var(--ink-2);margin-top:1px}
+.right{display:flex;gap:10px;align-items:center}
+.seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--chip)}
+.seg button{height:34px;min-width:44px;padding:0 12px;border-radius:9px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.toggle{display:flex;align-items:center;gap:10px;height:40px;padding:0 6px 0 12px;border-radius:12px;background:var(--chip);font-size:14px;font-weight:500}
+.toggle .sw{width:34px;height:20px;border-radius:999px;background:#CFCAC3;position:relative;transition:background .25s var(--ease)}
+.toggle .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:var(--shadow-sm);transition:transform .25s var(--ease)}
+.toggle[aria-pressed="true"] .sw{background:var(--ink)}
+.toggle[aria-pressed="true"] .sw::after{transform:translateX(14px)}
+.sound{width:40px;height:40px;border-radius:12px;background:var(--chip);display:grid;place-items:center;transition:background .2s}
+.sound:hover{background:var(--chip-hover)}
+.hintsb{color:var(--ink-2)}.hintsb[aria-pressed="true"]{background:var(--ink);color:#fff}.hintsb[aria-pressed="true"]:hover{background:#3a3733}
+.sound .off{display:none}
+.sound[aria-pressed="false"] .on{display:none}
+.sound[aria-pressed="false"] .off{display:block}
+/* hands-free mode has no tap, and browsers keep sound asleep until one: this chip says so (any tap, key or click wakes it) */
+.sndlock{position:fixed;left:40px;bottom:40px;transform:translateY(6px);z-index:30;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:9px 16px 9px 12px;border-radius:999px;background:var(--surface,#fff);box-shadow:0 6px 24px rgba(42,40,37,.14);font:600 13.5px/1.2 inherit;color:#2A2825;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.sndlock.on{opacity:1;transform:none;pointer-events:auto}
+.sndlock svg{flex:none}
+.sound.nudge{animation:sndNudge 1.6s ease-in-out infinite}
+@keyframes sndNudge{0%,100%{box-shadow:0 0 0 0 rgba(255,106,43,0)}50%{box-shadow:0 0 0 6px rgba(255,106,43,.28)}}
+@media (prefers-reduced-motion:reduce){.sound.nudge{animation:none;box-shadow:0 0 0 3px rgba(255,106,43,.35)}.sndlock{transition:none}}
+@media (max-width:700px){.sndlock{left:auto;right:12px;top:62px;bottom:auto;max-width:min(190px,calc(100vw - 216px));font-size:13px;line-height:1.25;align-items:flex-start;padding:9px 14px 9px 11px;border-radius:18px}.sndlock svg{margin-top:1px}}
+@media (max-width:380px){.sndlock svg{display:none}.sndlock{padding:9px 14px}}
+.camdot{display:none;width:40px;height:40px;border-radius:50%;background:var(--ink);place-items:center;position:relative}
+.camdot i{position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 2px var(--ink)}
+
+/* hero */
+.hero{left:var(--page-margin);top:96px;max-width:760px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 11px;border-radius:8px;background:var(--chip);font-size:13px;font-weight:500;color:var(--ink-2)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--red)}
+.hints{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 8px;border-radius:8px;background:var(--chip);font-size:13px;font-weight:500;color:var(--ink);vertical-align:top}
+.hints:hover{background:var(--chip-hover)}
+h1{margin:14px 0 0;font-weight:500;font-size:clamp(44px,4.6vw,68px);line-height:.98;letter-spacing:-.045em}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.04em;letter-spacing:-.025em}
+
+/* wheel + cards */
+.stage{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;z-index:1}
+.stage.dragging{cursor:grabbing}
+.wheel{position:absolute;top:0;width:0;height:0}
+.item{position:absolute;left:0;top:0;width:0;height:0;will-change:transform}
+.slot{position:absolute;left:0;top:0;border-radius:24px}
+.slot:focus-visible{outline:none;box-shadow:none}   /* the active card is the carousel's focus: no extra frame */
+.card{display:block;width:var(--cw,460px);padding:10px;border-radius:24px;background:var(--surface);box-shadow:var(--shadow-card);transform:scale(var(--s,1));transform-origin:center;text-align:left}
+.card .ph{display:block;height:var(--ph,288px);border-radius:16px;overflow:hidden;background:var(--bg)}
+.card img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.card .cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 4px 4px 10px}
+.card .nm{font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;line-height:1.15;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card .end{display:flex;gap:6px;align-items:center;flex:none}
+.card .qty{height:32px;padding:0 11px;border-radius:9px;background:var(--bg);display:inline-flex;align-items:center;font-size:13px;font-weight:500;color:var(--ink-2);white-space:nowrap}
+.card .go{height:32px;display:inline-flex;align-items:center;gap:8px;padding:0 4px 0 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:500;white-space:nowrap;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.card .go b{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.slot:not(.is-active) .go{opacity:0;transform:translateX(6px);pointer-events:none;width:0;padding:0;margin-left:-6px;overflow:hidden}
+
+/* pager: arrows (mouse, D/T) + dots */
+.pager{display:flex;align-items:center;gap:10px}   /* its place now comes from the bottom bar's grid (see «bottom bar» below) */
+.arrow{width:44px;height:44px;border-radius:50%;background:var(--chip);display:grid;place-items:center;transition:transform .2s var(--ease),background .2s}
+.arrow:hover{background:var(--chip-hover)}
+.dots{display:flex;gap:4px;align-items:center;height:44px;padding:0 4px;border-radius:13px}
+.dots button{width:20px;height:28px;display:grid;place-items:center}
+.dots button::before{content:"";width:6px;height:6px;border-radius:999px;background:#C9C4BD;transition:width .35s var(--ease),background .35s}
+.dots button[aria-current="true"]::before{width:20px;background:var(--ink)}
+.dots button[aria-current="true"]{width:32px}
+
+/* bottom bar — the pager, the author credit and the social links share ONE grid, so they can never sit on top of each other or on the cards.
+   layout() fits ALL the cards (the side ones too, measured on their real corners) above the bar's top edge — nothing fades, nothing is clipped, the area under the credit and the links stays clear.
+   The bar is an inert overlay except for its buttons and links, so carousel gestures pass through. */
+.bar{position:fixed;z-index:5;left:var(--page-margin);right:calc(var(--page-margin) + var(--bar-right,0px));bottom:calc(var(--page-margin) + var(--bar-lift,0px));display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-areas:"copy pager links";align-items:center;column-gap:16px;row-gap:8px;pointer-events:none;transition:opacity .45s var(--ease)}
+.bar .pager{position:static;grid-area:pager;justify-self:center;pointer-events:auto}
+.author-credit{display:contents}
+.author-copy{grid-area:copy;justify-self:start;min-width:0;min-height:44px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;display:flex;flex-direction:column;justify-content:center;text-align:left}
+.author-copy p{margin:0;white-space:nowrap}.author-copy p:first-child{font-size:13px;line-height:17px;font-weight:600}.author-copy p:last-child{font-size:12px;line-height:16px;color:var(--ink-2)}
+.author-links{grid-area:links;justify-self:end;display:flex;align-items:center;gap:8px;pointer-events:none}
+.author-link{position:relative;flex:none;color:var(--ink);text-decoration:none;pointer-events:auto;transition:transform .2s var(--ease),background .2s}
+.author-link::before{content:"";position:absolute;inset:-2px}
+.author-link:active{background:var(--chip-hover);transform:scale(.97)}
+.author-link svg{width:20px;height:20px;display:block;flex:none}
+@media (min-width:1360px){.author-link.sound{width:auto;height:44px;border-radius:14px;padding:0 16px 0 12px;display:inline-flex;gap:8px;font-size:14px;font-weight:500}}
+@media (min-width:1040px) and (max-width:1359px){.author-link span{display:none}}
+@media (max-width:1039px) and (min-height:501px){
+  :root{--page-margin:24px}
+  /* tablet / phone: the pager takes the first row, the credit (left) and the links (right) share the second */
+  .bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"pager pager" "copy links";align-items:end}
+  .author-link span{display:none}
+  .bar.has-coach{grid-template-areas:"pager pager"}
+  .bar.has-coach .author-copy,.bar.has-coach .author-links{display:none}   /* the hint card sits down here and takes the second row's place */
+}
+@media (max-width:760px) and (min-height:501px){
+  .bar{column-gap:12px}
+  .author-copy{min-height:0}.author-copy p{white-space:normal}   /* a phone: the name and the role sit on their own lines ("Designed & built by" / "Anastasiia Saprykina" / "UI/UX designer" / "AI-assisted development") */
+  .author-copy p span{display:block}.author-copy p .sep{display:none}
+}
+@media (min-width:761px) and (max-width:900px) and (min-height:501px) and (max-height:579px){body.has-hint .hero .eyebrow{display:none}body.has-hint .hero{top:92px}}   /* a short tablet window with the hint open: the title makes room, like on a short phone */
+@media (max-height:500px){
+  .bar{grid-template-columns:minmax(0,1fr);grid-template-areas:"pager";bottom:calc(16px + var(--bar-lift,0px))}
+  .author-copy,.author-links{display:none}   /* short screens: pager only */
+}
+.bar.bar-off{display:none}   /* a phone held sideways with a hint on screen: the hint card replaces the pager (layout()) */
+body.zoomed .bar{opacity:0;pointer-events:none}   /* a pinch-zoomed card has the whole screen: the bottom bar steps aside, like the title */
+
+/* dock: coachmark (first visit) + mini camera (gestures on only) */
+.dock{right:40px;top:92px;display:flex;align-items:stretch;border-radius:28px;overflow:hidden}
+.hints.ui{right:40px;top:92px}
+body.cam-solo .hints.ui{right:208px}
+.dock.with-coach{background:var(--surface);box-shadow:var(--shadow-card)}
+.coach{display:flex;gap:16px;align-items:center;padding:14px 18px 14px 14px;width:390px;position:relative}
+.coach .tile{flex:none;width:92px;height:92px;border-radius:24px;background:var(--tile);display:grid;place-items:center}
+.coach .tile svg{transform-origin:62% 85%;animation:wave 2.6s var(--ease) infinite}
+@keyframes wave{0%,55%,100%{transform:rotate(0)}12%{transform:rotate(-16deg)}26%{transform:rotate(12deg)}40%{transform:rotate(-6deg)}}
+.coach .step{font-family:var(--serif);font-style:italic;font-size:15px;color:#67635C;line-height:1}
+.coach h2{margin:6px 0 8px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:1.15;letter-spacing:-.01em}
+.coach p{margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+.coach .cx{position:absolute;top:5px;right:5px;width:44px;height:44px;border-radius:50%;background:none;display:grid;place-items:center}
+.coach .cx::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg)}
+.coach .cx svg{position:relative}
+.coach{padding-right:52px}
+.cam{position:relative;flex:none;width:156px;min-height:156px;background:#121110;border-radius:24px;color:#fff;overflow:hidden;box-shadow:var(--shadow-card)}
+.dock.with-coach .cam{box-shadow:none}
+/* onboarding: camera permission explained before the browser asks */
+.onb{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:24px;background:rgba(242,240,236,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.onb[hidden]{display:none}
+/* first screen: one centred axis — headline, demo, one line of copy, one button, one quiet alternative, privacy */
+.onb .olang{position:absolute;right:18px;top:18px;z-index:2}
+.onb .ocard{position:relative;width:100%;max-width:560px;min-width:0;box-sizing:border-box;background:#fff;border-radius:32px;padding:40px 44px 26px;text-align:center;box-shadow:0 40px 80px -30px rgba(56,44,30,.45),0 2px 6px rgba(56,44,30,.06)}
+.onb h2{font-family:var(--sans);font-weight:500;font-size:36px;line-height:1.06;letter-spacing:-.04em;margin:18px 0 24px}
+.onb h2 em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.06em;letter-spacing:-.015em}
+.onb .ostage{position:relative;height:132px;margin:0 -44px 14px}
+.onb .strip{position:absolute;inset:0;display:flex;align-items:center;overflow:hidden;min-width:0;padding:0 44px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.onb .track{display:flex;gap:10px;width:max-content;animation:onbslide 9.6s cubic-bezier(.35,0,.15,1) infinite}
+.onb .strip img{width:96px;height:96px;flex:none;border-radius:16px;object-fit:cover;background:var(--bg)}
+@keyframes onbslide{0%,5.3%{transform:translateX(0)}16.7%,38.7%{transform:translateX(-106px)}50%,72%{transform:translateX(-212px)}83.3%,100%{transform:translateX(-318px)}}
+.onb .hnd{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;pointer-events:none;filter:drop-shadow(0 8px 16px rgba(42,40,37,.3));animation:onbhand 3.2s ease-in-out infinite}
+@keyframes onbhand{0%,4%{transform:translateX(124px);opacity:0}16%{transform:translateX(96px);opacity:1}50%{transform:translateX(-86px);opacity:1}62%{transform:translateX(-118px);opacity:0}63%,100%{transform:translateX(124px);opacity:0}}
+/* after "Turn on the camera" the same box becomes the camera: permission → loading → show your palm → "I see your hand" */
+.onb .check{position:absolute;inset:0 44px;border-radius:22px;overflow:hidden;display:none;place-items:center;background:radial-gradient(120% 100% at 50% 40%,#3a362f,#14130f);color:#fff}
+.onb .ocard:not([data-phase="intro"]) .strip{display:none}
+.onb .ocard:not([data-phase="intro"]) .check{display:grid}
+.onb .check video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.onb .check .fr{position:absolute;inset:8px;border-radius:14px;border:1.5px dashed rgba(255,255,255,.3);transition:border-color .3s}
+.onb .check .ph{position:relative;width:54px;height:54px;color:rgba(255,255,255,.9);filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+.onb [data-phase="search"] .ph,.onb [data-phase="slow"] .ph{animation:onbph 1.6s ease-in-out infinite}
+@keyframes onbph{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-5px) scale(1.06);opacity:1}}
+.onb [data-phase="ask"] .ph,.onb [data-phase="loading"] .ph{opacity:.45}
+.onb .check .ok{position:relative;width:54px;height:54px;border-radius:50%;background:#2DB46C;display:none;place-items:center;box-shadow:0 6px 20px rgba(45,180,108,.5)}
+.onb [data-phase="found"] .ok{display:grid;animation:onbok .45s cubic-bezier(.2,1.4,.4,1)}
+.onb [data-phase="found"] .ph,.onb [data-phase="blocked"] .ph,.onb [data-phase="nocam"] .ph{display:none}
+.onb [data-phase="found"] .fr{border-color:#2DB46C;border-style:solid}
+@keyframes onbok{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.onb .check .no{position:relative;display:none}
+.onb [data-phase="blocked"] .no,.onb [data-phase="nocam"] .no{display:block}
+.onb .check .chip{position:absolute;top:17px;height:27px;padding:0 11px;border-radius:999px;background:rgba(20,19,15,.58);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.onb .check .chip.lock{left:17px}.onb .check .chip.st{right:17px}.onb .check .chip.st:empty{display:none}
+.onb [data-phase="found"] .chip.st{background:#2DB46C}
+.onb .cap{margin:0 0 22px;min-height:2.9em;display:grid;place-items:center;font-size:14px;line-height:1.45;color:var(--ink-2)}
+.onb .btn-primary{width:100%;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 8px 0 26px;border-radius:999px;background:var(--ink);color:#fff;font-size:16px;font-weight:500;white-space:nowrap;transition:transform .15s var(--ease),background .25s,color .25s}
+.onb .btn-primary:active{transform:scale(.98)}
+.onb .btn-primary .t{flex:1;text-align:center;padding-left:40px}
+.onb .btn-primary .go{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}
+.onb .btn-primary .go svg.ar{width:75%;height:75%}
+.onb .btn-primary::before{content:"";flex:0 100 34px;margin-right:-12px}   /* v36: label centred across the whole button, as in the kit */
+.onb .btn-primary > span:not(.go){flex:1 1 auto;min-width:0;text-align:center}   /* v36: arrow 30 px in the 40 px circle, as Icon / Arrow in the kit */
+.onb .btn-primary:disabled{background:var(--chip);color:var(--ink-2);cursor:default}
+.onb .btn-primary:disabled .go{background:none;border:2.5px solid rgba(42,40,37,.16);border-top-color:var(--ink-2);width:22px;height:22px;margin-right:9px;animation:onbspin .8s linear infinite}
+.onb .btn-primary:disabled .go svg{display:none}
+@keyframes onbspin{to{transform:rotate(360deg)}}
+.onb .alt{display:inline-block;margin:12px auto 0;padding:6px 10px;background:none;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:rgba(42,40,37,.28);text-underline-offset:4px}
+.onb .alt:hover{text-decoration-color:var(--ink)}
+.onb .rule{height:1px;background:#ECE9E4;margin:16px -44px 16px}
+.onb .ticks{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:12.5px;color:var(--ink-3)}
+.onb .ticks li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+/* the demo strip is the instruction itself (not decoration), so it keeps moving even with Reduce Motion on; only the extra flourishes stop */
+@media (prefers-reduced-motion:reduce){.onb .ph,.onb .ok{animation:none!important}}
+@media (max-width:640px){.onb .olang{position:static;display:flex;width:max-content;margin:0 0 16px auto}.onb{padding:0;align-items:end}.onb .ocard{border-radius:28px 28px 0 0;padding:28px 20px 18px}.onb h2{font-size:28px;margin-bottom:18px}.onb .ostage{height:108px;margin:0 -20px 12px}.onb .strip{padding:0 20px}.onb .strip img{width:76px;height:76px}.onb .check{inset:0 20px}.onb .rule{margin:14px -20px 14px}.onb .ticks{gap:4px 14px}.onb .cap{margin-bottom:16px}}
+.helpb{position:fixed;z-index:31;right:40px;bottom:32px;width:44px;height:44px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow-card);display:none;place-items:center;font:600 16px var(--sans);color:var(--ink)}
+body.cam-on .helpb{display:grid}
+@media (min-width:761px){body.cam-on .author-links{margin-right:calc(96px - var(--page-margin,40px))}}   /* v36: the «?» (all gestures) button sits bottom-right — the links step aside instead of hiding under it */
+.cheat{position:fixed;z-index:32;right:40px;bottom:88px;top:auto;width:320px;background:var(--surface);border-radius:24px;box-shadow:var(--shadow-card);padding:14px 16px 10px}
+.cheat[hidden]{display:none}
+@media (max-width:760px){.helpb{display:none!important}}
+.cheat h3{margin:2px 0 8px;font:italic 400 19px var(--serif)}
+.cheat ul{list-style:none;margin:0;padding:0}
+.cheat li{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #EFECE7;font-size:13.5px;line-height:1.3}
+.cheat li svg{flex:none;width:34px;height:34px;padding:5px;border-radius:11px;background:var(--tile)}
+.cheat li .cn{font-style:normal;font-family:var(--sans);font-size:13.5px;font-weight:600;display:block;color:var(--ink)}.cheat li span{color:var(--ink-2);font-size:12.5px}
+.cheat .tip{margin:6px 0 4px;font-size:12.5px;color:var(--ink-3)}
+/* the game opens over the gallery in a frame while the camera is on — the camera never reconnects */
+.gameframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:200;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.gameframe.on{opacity:1;pointer-events:auto}
+/* live video in the camera window */
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);opacity:0;transition:opacity .4s}
+.cam.live-on video{opacity:1}
+.cam.live-on .sil{opacity:0}
+.cam.live-on .hand{display:none!important}
+.cam.live-on .live{background:rgba(18,17,16,.55)}
+.cam .live{position:absolute;left:12px;top:14px;display:flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,.12);font-size:12px}
+.cam .live i{width:7px;height:7px;border-radius:50%;background:#3DDC84}
+.cam .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:var(--beige);display:grid;place-items:center}
+.cam .hand{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%) scaleX(-1);display:none;overflow:visible}
+.cam .hand g.h{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(1.5px,-2.5px)}}
+.cam .hand .rip{fill:none;stroke:#3DDC84;stroke-width:1.4;opacity:0}
+.cam .sil{position:absolute;left:50%;bottom:-10%;width:80%;transform:translateX(-50%);opacity:.14;transition:opacity .3s}
+.cam .spin{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:2px solid rgba(255,255,255,.18);border-top-color:#fff;animation:spin .9s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.cam .outline{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:none}
+.cam .outline path{stroke-dasharray:4 4;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+.cam .msg{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);height:26px;padding:0 10px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 4px 12px -4px rgba(0,0,0,.4)}
+.cam .msg:empty{display:none}
+.cam .dbg{position:absolute;left:8px;right:8px;top:44px;font:500 10px/1.3 Inter Tight,system-ui,sans-serif;color:#3DDC84;text-align:left;pointer-events:none}
+.cam .blk{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:14px;text-align:center}
+.cam .blk b{font-size:12.5px;font-weight:500;line-height:1.3;max-width:120px}
+.cam .blk .rt{height:30px;padding:0 13px;border-radius:999px;background:#fff;color:var(--ink);font-size:12.5px;font-weight:500}
+.cam[data-state="loading"] .spin,.cam[data-state="search"] .outline{display:block}
+.cam[data-state="tracking"] .hand{display:block}
+.cam[data-state="blocked"] .blk,.cam[data-state="error"] .blk{display:flex}
+.cam[data-state="error"] .blk{background:rgba(18,17,16,.78)}.cam[data-state="error"] .blk svg{display:none}
+.cam .blk small{display:none;font-size:9.5px;line-height:1.25;opacity:.7;max-width:132px;max-height:36px;overflow:hidden;word-break:break-word}.cam[data-state="error"] .blk small{display:block}
+.cam[data-state="blocked"] .sil,.cam[data-state="blocked"] .live{display:none}
+.cam[data-state="loading"] .live i{background:#8A867F}
+.cam[data-state="search"] .live i,.cam[data-state="lost"] .live i{background:#F5B13D}
+.camdot[data-state="loading"] i{background:#8A867F}
+.camdot[data-state="search"] i,.camdot[data-state="lost"] i{background:#F5B13D}
+.camdot[data-state="blocked"] i{background:var(--red)}
+.coach .tile svg{overflow:visible}
+.coach .tile[data-a="sway"] svg{animation:sway 2.4s var(--ease) infinite}
+.coach .tile[data-a="stop"] svg{animation:none}
+.coach .tile[data-a="stop"] .arc{animation:arc 1.6s ease-out infinite}
+.coach .tile[data-a="stop"] .arc.b{animation-delay:.2s}
+.coach .tile[data-a="pinch"] svg{animation:pinch 2s var(--ease) infinite}
+.coach .tile[data-a="spread"] svg{animation:spread 2s var(--ease) infinite}
+.coach .tile[data-a="push"] svg{animation:push 1.8s var(--ease) infinite}
+.coach .tile[data-a="push"] .rip{animation:rip 1.8s ease-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes sway{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-6px) rotate(-6deg)}75%{transform:translateX(6px) rotate(6deg)}}
+@keyframes arc{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@keyframes pinch{0%,100%{transform:scale(1)}45%{transform:scale(.9)}}
+@keyframes spread{0%,100%{transform:scale(.94)}45%{transform:scale(1.06)}}
+@keyframes push{0%,100%{transform:scale(1)}35%{transform:scale(.88)}55%{transform:scale(1)}}
+@keyframes rip{0%,30%{opacity:0;transform:scale(.4)}45%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+.coach .txt{transition:opacity .25s}
+a.brand{color:inherit;text-decoration:none;border-radius:14px}
+/* pinch-zoom on the centre card */
+.hero{transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.pager{transition:opacity .45s var(--ease)}
+body.zoomed .hero{opacity:0!important;transform:translateY(-12px)}
+body.zoomed .pager{opacity:0!important;pointer-events:none}
+/* page-to-page morph: the Welcome mini camera becomes this one */
+/* demo controls (not part of the design) */
+.demo{position:fixed;z-index:90;left:12px;bottom:12px;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px}
+.demo .dt{height:32px;padding:0 12px;border-radius:10px;background:var(--ink);color:#fff;font-size:12px;font-weight:600;letter-spacing:.06em;box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
+.demo .dp{display:grid;gap:4px;padding:6px;border-radius:14px;background:var(--ink);box-shadow:0 10px 30px -10px rgba(0,0,0,.4);max-width:calc(100vw - 24px)}
+.demo .row{display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.demo .row>span{width:62px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.5);padding:0 4px 0 6px}
+.demo button:not(.dt),.demo a{height:28px;padding:0 9px;border-radius:8px;color:rgba(255,255,255,.8);font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;text-decoration:none}
+.demo button:not(.dt):hover,.demo a:hover{background:rgba(255,255,255,.12);color:#fff}
+.demo button[aria-pressed="true"]{background:#fff;color:var(--ink)}
+.demo a{background:rgba(255,255,255,.14);color:#fff}
+body.shot .demo,body:not(.demo-on) .demo{display:none}
+
+.toast{position:fixed;left:50%;top:50%;z-index:40;transform:translate(-50%,-50%) scale(.96);opacity:0;pointer-events:none;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-card);padding:14px 22px;border-radius:999px;font-weight:500;transition:opacity .25s,transform .25s var(--ease)}
+.toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.toast em{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* T */
+@media (max-width:1100px){
+  .dock{right:24px}
+  .hints.ui{right:24px}
+  body.cam-solo .hints.ui{right:192px}
+}
+/* M */
+@media (max-width:760px){
+  :root{--page-margin:16px}
+  .top{left:var(--page-margin);right:var(--page-margin);top:14px}
+  .toggle .tl,.brand small{display:none}
+  .brand{gap:9px}
+  .brand b{font-size:15px}
+  .top .brand .mark{width:36px;height:36px}.top .brand .mark svg{width:36px;height:36px}
+  /* compact controls so the wordmark fits; the camera status moves onto the Gestures toggle */
+  .seg button{min-width:34px;padding:0 8px}
+  .toggle{gap:6px;padding:0 5px 0 9px;position:relative}
+  .camdot.on{display:none!important}
+  .toggle[aria-pressed="true"]::after{content:"";position:absolute;right:-2px;top:-2px;width:10px;height:10px;border-radius:50%;background:#3DDC84;box-shadow:0 0 0 2px var(--bg)}
+  .toggle[data-cam="loading"]::after{background:#8A867F}
+  .toggle[data-cam="search"]::after,.toggle[data-cam="lost"]::after,.toggle[data-cam="error"]::after{background:#F5B13D}
+  .toggle[data-cam="blocked"]::after{background:var(--red)}
+  .hero{left:var(--page-margin);right:var(--page-margin);top:72px}   /* v28: compact header on phones — no eyebrow line, so the cards get the height */
+  .hero .eyebrow{display:none}
+  h1{font-size:34px;line-height:1.05}
+  .arrow{display:none}
+  .dock{left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));top:auto}
+  .hints.ui{right:16px;top:70px}
+  body.cam-solo .hints.ui{right:16px}
+  .dock .cam{display:none}
+  .coach{width:100%;padding:12px 44px 12px 12px;gap:12px}
+  .coach .tile{width:56px;height:56px;border-radius:16px}
+  .coach .tile svg{width:40px;height:40px}
+  .coach p{font-size:13px}
+  .coach h2{margin:4px 0 4px;font-size:18px}
+  .dock .coach .cx{display:grid!important}
+  .card .nm{font-size:21px}
+}
+@media (min-width:761px) and (max-width:900px) and (min-height:501px){
+  .dock{left:50%;right:auto;top:auto;bottom:24px;transform:translateX(-50%)}
+}
+/* v36 — a tablet held upright (768×1024): the hint card and the camera stand top-right, like on 1024; the title steps aside while a hint is open, the cards fit below */
+@media (min-width:761px) and (max-width:900px) and (orientation:portrait){
+  .dock{left:auto;right:24px;top:92px;bottom:auto;transform:none}
+  body.has-hint .hero{visibility:hidden}
+  .bar.has-coach{grid-template-areas:"pager pager" "copy links"}
+  .bar.has-coach .author-copy,.bar.has-coach .author-links{display:flex}   /* the card is up top now: the credit and the links stay */
+}
+@media (max-height:500px) and (min-width:700px){.top{top:10px}.hero{top:58px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;max-width:none;right:24px;left:24px}.hero h1{font-size:28px;margin:0 6px 0 0;order:-1}.hero .eyebrow,.hero .hints{margin:0}.dock{right:16px;bottom:12px}.dock .cam{display:none}.camdot.on{display:grid}.coach,.dock:not(.with-cam) .coach{width:400px;padding:10px 44px 10px 10px;gap:12px}.coach .tile{width:60px;height:60px;border-radius:17px}.coach .tile svg{width:42px;height:42px}.coach h2{font-size:18px;margin:4px 0}.coach p{font-size:12.5px}.dock .coach .cx{display:grid!important}}
+@media (prefers-reduced-motion:reduce){.coach .tile svg,.coach .tile .arc,.coach .tile .rip,.cam .hand g.h,.cam .outline path{animation:none!important}.item,.hero{transition:none}}
+@media (max-width:760px){.demo{left:auto;right:16px;bottom:auto;top:62px;flex-direction:column;align-items:flex-end}}
+@media (max-width:380px){
+  :root{--page-margin:12px}
+  .top{left:var(--page-margin)!important;right:var(--page-margin)!important}
+  .top .brand .mark,.top .brand .mark svg{width:32px!important;height:32px!important}
+  .brand{gap:7px!important}.brand b{font-size:13.5px!important}
+  .sound{width:36px}
+  .toggle .sw{width:30px}.toggle[aria-pressed="true"] .sw::after{transform:translateX(10px)}
+}
+@media (max-width:344px){ .brand b{display:none} }
+@media (max-width:440px){ .brand{gap:8px} .brand b{font-size:15px;line-height:1.02;letter-spacing:-.03em} .wm em{display:block;margin:2px 0 0 1px;font-size:1.02em;line-height:1} }   /* on phones the wordmark stands in a stack — «domino» with «wave» under it — so the extra Hints button still fits */
+/* v25 — touch targets ≥ 44 px; on phones the language is ONE button (it shows the language you can switch to); the header always fits, down to 320 px */
+@media (pointer:coarse),(max-width:760px){
+  .sound,.hintsb{width:44px;height:44px}
+  .toggle{height:44px}
+  .back{height:44px;min-width:44px}
+}
+@media (max-width:480px){
+  .seg{padding:0;gap:0;background:none}
+  .seg button[aria-checked="true"]{display:none}
+  .seg button{height:44px;min-width:44px;padding:0 10px;border-radius:12px;background:var(--chip);box-shadow:none;color:var(--ink)}
+  .right{gap:6px}
+}
+/* v25 — phone cards: the name gets its own row (no more «Нескін…»), short phones get a compact title */
+@media (max-width:760px){
+  .card .cap{flex-wrap:wrap;row-gap:8px;padding:12px 4px 4px 6px}
+  .card .nm{flex:1 1 100%;font-size:22px;white-space:normal}
+  .card .end{margin-left:auto}
+  .dots{gap:0;padding:0}.dots button,.dots button[aria-current="true"]{width:44px;height:44px}   /* v26: 7 × 44 = 308 px — still fits a 320 px screen */
+  a.brand{min-height:44px;min-width:44px}
+  body.short .hero .eyebrow{display:none}
+  body.short h1{font-size:30px;line-height:1.05}
+  body.short .hero{top:72px}
+}
+/* v25 — a phone held sideways (e.g. 812×375): compact title on the left, compact hint card on the right, the cards in between */
+@media (max-height:500px) and (min-width:700px){
+  .hero{top:58px;left:var(--page-margin);right:auto;max-width:320px;display:block}
+  .hero .eyebrow{display:none}
+  .hero h1{font-size:24px;line-height:1.1;margin:0}
+  .dock{right:12px;bottom:12px;top:auto}
+  .brand small{display:none}
+  .hero{top:62px}
+  .coach,.dock:not(.with-cam) .coach{width:240px;padding:12px 40px 12px 12px;gap:10px;align-items:flex-start}
+  .coach .tile{width:44px;height:44px;border-radius:13px}.coach .tile svg{width:30px;height:30px}
+  .coach .step{display:none}.coach h2{font-size:16px;margin:0 0 3px}.coach p{font-size:12px;line-height:1.35}
+  .hints.ui{right:16px;top:64px}
+}
+@media (max-width:640px){.onb .ticks{display:inline-flex;flex-direction:column;align-items:flex-start;gap:6px;width:max-content;margin-inline:auto}}
+/* v27 — phones: ONE overlay hint card (text only: 14 px / 20, title 16 / 22, padding 16, gap 12), identical in the gallery and in the game */
+@media (max-width:760px){
+  .dock{left:16px;right:16px;top:auto;max-height:none;border-radius:20px}
+  .dock .coach,.dock:not(.with-cam) .coach,.dock.with-cam .coach{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto;column-gap:12px;row-gap:0;align-items:start;flex:1;min-width:0;width:auto;min-height:0;max-height:none;padding:16px;overflow:hidden}
+  .dock .coach .tile,.dock.with-cam .coach .tile{grid-column:1;grid-row:1;width:40px;height:40px;border-radius:13px}
+  .dock .coach .tile svg,.dock.with-cam .coach .tile svg{width:30px;height:30px}
+  .dock .coach .txt,.dock.with-cam .coach .txt{grid-column:2;grid-row:1;display:block;min-width:0}
+  .dock .coach .step,.dock.with-cam .coach .step{display:none}
+  .dock .coach h2,.dock.with-cam .coach h2{grid-column:auto;grid-row:auto;margin:0 0 2px;padding-right:32px;font-size:16px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock .coach p,.dock.with-cam .coach p{grid-column:auto;grid-row:auto;margin:0;font-size:14px;line-height:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  .dock .coach .cx,.dock.with-cam .coach .cx{top:0;right:0;width:44px;height:44px}
+  @media (max-height:699px){.dock .coach p,.dock.with-cam .coach p{-webkit-line-clamp:3}}
+  .dock .coach .cx::before,.dock.with-cam .coach .cx::before{inset:8px}
+}
+
+/* ---------- v33 (approved from the options page) ---------- */
+/* Q3 — a tablet held sideways, the hint card in the top-right corner: the credit and the links stay (they only step aside where the card sits low, up to 900 px) */
+@media (min-width:901px) and (max-width:1039px) and (min-height:501px){
+  .bar.has-coach{grid-template-areas:"pager pager" "copy links"}
+  .bar.has-coach .author-copy,.bar.has-coach .author-links{display:flex}
+}
+/* Q2 — a phone held sideways: when the hint is opened (the lamp), it is ONE slim strip where the title is, so the cards and the pager keep their size */
+@media (max-width:760px) and (max-height:500px){
+  body.has-hint .hero{visibility:hidden}
+  body .dock{left:16px;right:16px;top:68px;bottom:auto;border-radius:20px}
+  body .dock .coach,body .dock:not(.with-cam) .coach,body .dock.with-cam .coach{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:10px;align-items:center;padding:8px 44px 8px 8px;min-height:0}
+  body .dock .coach .tile,body .dock.with-cam .coach .tile{width:36px;height:36px;border-radius:11px}
+  body .dock .coach .tile svg,body .dock.with-cam .coach .tile svg{width:26px;height:26px}
+  body .dock .coach h2,body .dock.with-cam .coach h2{margin:0;padding:0;font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body .dock .coach p,body .dock.with-cam .coach p{display:block;margin:0;font-size:12.5px;line-height:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+  body .dock .coach .cx,body .dock.with-cam .coach .cx{top:4px;right:0;width:44px;height:44px}
+  body .dock .coach .cx::before{inset:8px}
+}
+@media (min-width:700px) and (max-width:760px) and (max-height:500px){body .dock{top:64px}}
+/* v35: first-run card on a phone held sideways: compact single column, everything above the fold */
+@media (max-height:500px){
+  .onb{display:grid;place-items:center;align-items:center;padding:10px 16px}
+  .onb .ocard{width:100%;max-width:520px;padding:14px 28px 12px;border-radius:24px;box-shadow:0 30px 60px -30px rgba(56,44,30,.45),0 2px 6px rgba(56,44,30,.06)}
+  .onb .olang{position:absolute;right:12px;top:12px;margin:0;display:flex;width:auto}
+  .onb h2{font-size:22px;line-height:1.1;margin:0 0 10px;padding:0 74px}
+  .onb h2 em{display:block;font-size:1.04em}
+  .onb .ostage{height:62px;margin:0 -28px 8px}
+  .onb .strip{padding:0 28px}.onb .strip img{width:54px;height:54px;border-radius:12px}
+  .onb .hnd{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .onb .check{inset:0 28px;border-radius:16px}
+  .onb .check .ph,.onb .check .ok{width:36px;height:36px}
+  .onb .check .chip{top:9px;height:22px;font-size:11px;padding:0 9px}
+  .onb .cap{margin:0 0 10px;min-height:0;font-size:13px;line-height:1.4}
+  .onb .btn-primary{height:46px;font-size:15px;padding:0 6px 0 22px}
+  .onb .btn-primary .go{width:34px;height:34px}
+  .onb .btn-primary::before{flex-basis:30px}
+  .onb .alt{margin:6px auto 0;padding:4px 10px;font-size:14px}
+  .onb .rule{margin:8px -28px}
+  .onb .ticks{font-size:11.5px;gap:3px 14px}
+}
+@media (max-height:340px){.onb .rule,.onb .ticks{display:none}.onb .ocard{padding-bottom:10px}}
+</style>
+</head>
+<body>
+<div class="sr" id="about">
+  <h2>Domino Wave — interactive 3D domino chain</h2>
+  <p lang="en">Domino Wave is a free interactive 3D domino chain that runs in the browser. Pick one of seven patterns — heart, infinity, rainbow, spiral, flower, treble clef or a straight line — push a single tile with the mouse, your finger, or a hand gesture in front of the camera, and watch the whole wave fall. Open your palm to stop it.</p>
+  <p lang="uk">Domino Wave — безкоштовний інтерактивний 3D-ланцюжок доміно у браузері. Обери один із семи візерунків: серце, нескінченність, веселка, спіраль, квітка, скрипковий ключ або лінія, штовхни одне доміно мишею, пальцем чи жестом руки перед камерою — і дивись, як падає вся хвиля. Відкрита долоня зупиняє її.</p>
+</div>
+  <button class="sndlock fx" id="sndLock" type="button" aria-live="polite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15.5 9.2a4 4 0 010 5.6M18 6.8a7.5 7.5 0 010 10.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span id="sndLockT"></span></button>
+  <div class="top ui">
+    <a class="brand fx" href="index.html" data-t-label="home"><span class="mark"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="19" y="3" width="15" height="27" rx="4" fill="#F7B731"/><rect x="13.5" y="6.5" width="15" height="27" rx="4" fill="#F7832A"/><rect x="8" y="10" width="15" height="27" rx="4" fill="#F33D33"/><path d="M11.5 23.5h8" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/><circle cx="15.5" cy="16.5" r="2.3" fill="#fff"/><circle cx="15.5" cy="30.5" r="2.3" fill="#fff"/></svg></span><span><b class="wm" aria-label="Domino Wave">dom<span class="ip">ı<i></i></span><span class="fl n">n</span><span class="fl o">o</span><em>wave</em></b><small data-t="sub"></small></span></a>
+    <div class="right">
+      <span class="camdot" id="camdot" role="img" data-t-label="camOn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M16 11l5-3v8l-5-3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><i></i></span>
+      <button class="sound hintsb fx" id="hintsB" aria-pressed="true" data-t-label="hints"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0012 3z"/></svg></button>
+      <button class="sound fx" id="sound" aria-pressed="true" data-t-label="sound" title="M">
+        <svg class="on" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" stroke="#2A2825" stroke-width="1.7" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11" stroke="#2A2825" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="off" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" stroke="#2A2825" stroke-width="1.7" stroke-linejoin="round"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="#2A2825" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+      <button class="toggle fx" id="gest" aria-pressed="false" data-t-label="gestures"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5v-1a1.5 1.5 0 013 0V11m0-6a1.5 1.5 0 013 0v6m0-3.5a1.5 1.5 0 013 0V15a7 7 0 01-7 7h-1.2a6 6 0 01-4.6-2.15L3.4 16.3a1.6 1.6 0 012.3-2.2L8 16" stroke="#2A2825" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tl" data-t="gestures"></span><span class="sw" aria-hidden="true"></span></button>
+      <div class="seg" role="radiogroup" aria-label="Language / Мова"><button class="fx" role="radio" data-lang="en">EN</button><button class="fx" role="radio" data-lang="uk">UA</button></div>
+    </div>
+  </div>
+
+  <div class="hero ui"><span class="eyebrow"><i></i><span data-t="eyebrow"></span></span><h1 data-th="title"></h1></div>
+
+  <main class="stage" id="stage" role="region" aria-roledescription="carousel" data-t-label="carousel"><div class="wheel" id="wheel"></div></main>
+
+  <div class="bar" id="bar">
+  <nav class="pager ui" data-t-label="pager">
+    <button class="arrow fx" id="prev" data-t-label="prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="#2A2825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="dots" id="dots"></div>
+    <button class="arrow fx" id="next" data-t-label="next"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="#2A2825" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </nav>
+
+  <aside class="author-credit" aria-label="About the author">
+    <div class="author-copy">
+      <p><span>Designed &amp; built by</span> <span>Anastasiia Saprykina</span></p>
+      <p><span>UI/UX designer</span><span class="sep"> · </span><span>AI-assisted development</span></p>
+    </div>
+    <div class="author-links">
+      <a class="author-link sound fx" href="https://www.behance.net/N_S_" target="_blank" rel="me noopener noreferrer" aria-label="Behance portfolio (opens in new tab)" title="Behance portfolio (opens in new tab)" data-network="behance"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 11a2 2 0 1 0 0-4H3v4zm1 2H3v4h5.5a2 2 0 1 0 0-4m2.063-1.428A4 4 0 0 1 8.5 19H1V5h6.5a4 4 0 0 1 3.063 6.573M15.5 6H21v1.5h-5.5zm7.5 8.5h-7.5v.25A2.75 2.75 0 0 0 20.7 16h2.134a4.752 4.752 0 0 1-9.334-1.25v-1.5a4.75 4.75 0 1 1 9.5 0zm-2.104-2a2.751 2.751 0 0 0-5.292 0z"/></svg><span>Behance</span></a>
+      <a class="author-link sound fx" href="https://www.linkedin.com/in/anastasiiasaprykina/" target="_blank" rel="me noopener noreferrer" aria-label="LinkedIn profile (opens in new tab)" title="LinkedIn profile (opens in new tab)" data-network="linkedin"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.001 9.55c.917-.937 2.111-1.55 3.5-1.55a5.5 5.5 0 0 1 5.5 5.5V21h-2v-7.5a3.5 3.5 0 1 0-7 0V21h-2V8.5h2zm-7-3.05a1.5 1.5 0 1 1 0-3a1.5 1.5 0 0 1 0 3m-1 2h2V21h-2z"/></svg><span>LinkedIn</span></a>
+      <a class="author-link sound fx" href="https://www.instagram.com/polumiana_anastasiia/" target="_blank" rel="me noopener noreferrer" aria-label="Instagram profile (opens in new tab)" title="Instagram profile (opens in new tab)" data-network="instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.001 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6m0-2a5 5 0 1 1 0 10a5 5 0 0 1 0-10m6.5-.25a1.25 1.25 0 0 1-2.5 0a1.25 1.25 0 0 1 2.5 0M12.001 4c-2.474 0-2.878.007-4.029.058c-.784.037-1.31.142-1.798.332a2.9 2.9 0 0 0-1.08.703a2.9 2.9 0 0 0-.704 1.08c-.19.49-.295 1.015-.331 1.798C4.007 9.075 4 9.461 4 12c0 2.475.007 2.878.058 4.029c.037.783.142 1.31.331 1.797c.17.435.37.748.702 1.08c.337.336.65.537 1.08.703c.494.191 1.02.297 1.8.333C9.075 19.994 9.461 20 12 20c2.475 0 2.878-.007 4.029-.058c.782-.037 1.308-.142 1.797-.331a2.9 2.9 0 0 0 1.08-.703c.337-.336.538-.649.704-1.08c.19-.492.296-1.018.332-1.8c.052-1.103.058-1.49.058-4.028c0-2.474-.007-2.878-.058-4.029c-.037-.782-.143-1.31-.332-1.798a2.9 2.9 0 0 0-.703-1.08a2.9 2.9 0 0 0-1.08-.704c-.49-.19-1.016-.295-1.798-.331C14.926 4.006 14.54 4 12 4m0-2c2.717 0 3.056.01 4.123.06c1.064.05 1.79.217 2.427.465c.66.254 1.216.598 1.772 1.153a4.9 4.9 0 0 1 1.153 1.772c.247.637.415 1.363.465 2.428c.047 1.066.06 1.405.06 4.122s-.01 3.056-.06 4.122s-.218 1.79-.465 2.428a4.9 4.9 0 0 1-1.153 1.772a4.9 4.9 0 0 1-1.772 1.153c-.637.247-1.363.415-2.427.465c-1.067.047-1.406.06-4.123.06s-3.056-.01-4.123-.06c-1.064-.05-1.789-.218-2.427-.465a4.9 4.9 0 0 1-1.772-1.153a4.9 4.9 0 0 1-1.153-1.772c-.248-.637-.415-1.363-.465-2.428C2.012 15.056 2 14.717 2 12s.01-3.056.06-4.122s.217-1.79.465-2.428a4.9 4.9 0 0 1 1.153-1.772A4.9 4.9 0 0 1 5.45 2.525c.637-.248 1.362-.415 2.427-.465C8.945 2.013 9.284 2 12.001 2"/></svg><span>Instagram</span></a>
+    </div>
+  </aside>
+  </div>
+
+  <div class="onb" id="onb" hidden role="dialog" aria-modal="true" aria-labelledby="onbT">
+    <div class="ocard" data-phase="intro">
+      <div class="seg olang" role="radiogroup" aria-label="Language / Мова"><button class="fx" role="radio" data-lang="en">EN</button><button class="fx" role="radio" data-lang="uk">UA</button></div>
+      <h2 id="onbT"></h2>
+      <div class="ostage">
+        <div class="strip" aria-hidden="true"><div class="track"></div>
+          <svg class="hnd" viewBox="-2 0 28 24" fill="#fff" stroke="#2A2825" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5v-1a1.5 1.5 0 013 0V11m0-6a1.5 1.5 0 013 0v6m0-3.5a1.5 1.5 0 013 0V15a7 7 0 01-7 7h-1.2a6 6 0 01-4.6-2.15L3.4 16.3a1.6 1.6 0 012.3-2.2L8 16"/><path d="M21.6 8.4c.9 1 .9 3 0 4.2M23.4 6.6c1.5 1.9 1.5 5.3 0 7.2" fill="none" stroke-width="1.3"/></svg>
+        </div>
+        <div class="check" id="onbCheck">
+          <span class="fr" aria-hidden="true"></span>
+          <svg class="ph" viewBox="-1 0 26 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5v-1a1.5 1.5 0 013 0V11m0-6a1.5 1.5 0 013 0v6m0-3.5a1.5 1.5 0 013 0V15a7 7 0 01-7 7h-1.2a6 6 0 01-4.6-2.15L3.4 16.3a1.6 1.6 0 012.3-2.2L8 16"/></svg>
+          <span class="ok" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <svg class="no" width="40" height="40" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" stroke="#fff" stroke-width="1.5"/><path d="M16 11l5-3v8l-5-3" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 4l17 17" stroke="#F33D33" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="chip lock"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span data-t="onbLocal"></span></span>
+          <span class="chip st" id="onbSt"></span>
+        </div>
+      </div>
+      <p class="cap" id="onbCapP" aria-live="polite"></p>
+      <button class="btn-primary fx" id="onbCam"><span class="t" id="onbCamT"></span><span class="go" aria-hidden="true"><svg class="ar" width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#2A2825" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+      <button class="alt fx" id="onbMouse" data-t="onbMouse"></button>
+      <div class="rule" aria-hidden="true"></div>
+      <ul class="ticks"><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2DB46C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="onbP1"></span></li><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2DB46C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="onbP2"></span></li><li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#2DB46C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="onbP3"></span></li></ul>
+    </div>
+  </div>
+
+  <div class="cheat" id="cheat" hidden role="dialog"><h3 id="cheatH"></h3><ul id="cheatL"></ul><p class="tip" id="cheatTip"></p></div>
+
+  <aside class="dock ui" id="dock">
+    <div class="coach" id="coach" aria-live="polite">
+      <div class="tile" id="cTile" aria-hidden="true"></div>
+      <div class="txt" id="cTxt"><div class="step" id="cStep"></div><h2 id="cTitle"></h2><p id="cBody"></p></div>
+      <button class="cx fx" data-close-coach data-t-label="close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#2A2825" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    </div>
+    <div class="cam" id="cam" data-state="tracking" hidden>
+      <svg class="sil" viewBox="0 0 200 160" aria-hidden="true"><circle cx="100" cy="64" r="30" fill="#fff"/><path d="M26 160c6-42 38-62 74-62s68 20 74 62z" fill="#fff"/></svg>
+      <span class="live"><i></i><span data-t="camOn"></span></span>
+      <button class="x fx" id="camOff" data-t-label="camOffLabel"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="#2A2825" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+      <span class="spin" aria-hidden="true"></span>
+      <svg class="outline" width="78" height="78" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5v-1a1.5 1.5 0 013 0V11m0-6a1.5 1.5 0 013 0v6m0-3.5a1.5 1.5 0 013 0V15a7 7 0 01-7 7h-1.2a6 6 0 01-4.6-2.15L3.4 16.3a1.6 1.6 0 012.3-2.2L8 16" stroke="rgba(255,255,255,.8)" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="hand" id="hand" width="96" height="96" viewBox="0 0 76 76" aria-hidden="true"><g class="h"><g id="bones" stroke="#3DDC84" stroke-width="1.6" fill="none" stroke-linecap="round"></g><circle class="rip" id="rip" r="5"/><g id="jts" fill="#fff"></g></g></svg>
+      <div class="blk"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="7" width="13" height="10" rx="2" stroke="#fff" stroke-width="1.6"/><path d="M16 11l5-3v8l-5-3" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 4l17 17" stroke="#F33D33" stroke-width="1.8" stroke-linecap="round"/></svg><b id="blkT"></b><small id="blkI"></small><button class="rt fx" id="camRetry" data-t="retry"></button></div>
+      <span class="msg" id="camMsg" role="status"></span>
+    </div>
+  </aside>
+
+  <button class="helpb fx ui" id="helpB" aria-expanded="false" aria-controls="cheat" hidden>?</button>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="sr" id="live" aria-live="polite"></div>
+
+  <!-- demo controls: simulate gestures and camera states (not part of the design) -->
+  <div class="demo" id="demo">
+    <button class="dt" id="demoT" aria-expanded="false" aria-controls="demoP">DEMO</button>
+    <div class="dp" id="demoP" hidden>
+      <div class="row"><span>Gesture</span><button data-g="left">← Palm</button><button data-g="right">Palm →</button><button data-g="point">☝ Point</button><button data-g="palm">✋ Stop</button><button data-g="push">⚡ Flick</button></div>
+      <div class="row"><span>Camera</span><button data-c="loading">Starting</button><button data-c="search">Searching</button><button data-c="tracking">Hand</button><button data-c="lost">Lost</button><button data-c="blocked">Blocked</button><button data-c="off">Off</button></div>
+      <div class="row"><span>Coach</span><button data-k="g0">1</button><button data-k="g1">2</button><button data-k="g2">3</button><button data-k="m0">M1</button><button data-k="m1">M2</button><button data-k="off">Hide</button><a href="index.html" id="restart">↺ First visit</a></div>
+    </div>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="js/hands-lazy.js"></script>
+<script src="js/sfx.js"></script>
+<script>
+(() => {
+  const Q = new URLSearchParams(location.search);
+  // v31: privacy-light analytics events (no personal data). They use the GA tag Figma Make injects from «Google Analytics ID»; a no-op without it.
+  const gtagFn = () => { try { if (window.parent !== window && window.parent.gtag) return window.parent.gtag; } catch (e) {} return window.gtag || function () { (window.dataLayer = window.dataLayer || []).push(arguments); }; };
+  const track = (name, params) => { try { if (new URLSearchParams(location.search).has('shot')) return; gtagFn()('event', name, params || {}); } catch (e) {} };
+  document.querySelectorAll('.author-link').forEach(a => a.addEventListener('click', () => track('author_link_click', { network:a.dataset.network })));
+  // Tile counts from build v380 (screen spec, gallery table)
+  const PATTERNS = [
+    { id:'line',        uk:'Лінія',           en:'Line',        n:22 },
+    { id:'rainbow',     uk:'Веселка',         en:'Rainbow',     n:22 },
+    { id:'heart',       uk:'Серце',           en:'Heart',       n:45 },
+    { id:'infinity',    uk:'Нескінченність',  en:'Infinity',    n:66 },
+    { id:'treble-clef', uk:'Скрипковий ключ', en:'Treble clef', n:94 },
+    { id:'spiral',      uk:'Спіраль',         en:'Spiral',      n:101 },
+    { id:'flower',      uk:'Квітка',          en:'Flower',      n:92 },
+  ];
+  const T = {
+    uk:{ sub:'Керуй хвилею доміно рукою', eyebrow:'Галерея · 7 візерунків', hints:'Підказки', title:'Обери свій <em>візерунок</em>',
+         play:'Грати', carousel:'Візерунки', pager:'Візерунки 1–7', gestures:'Жести', lockTap:'Торкнися, щоб увімкнути звук', lockClick:'Клацни будь-де, щоб увімкнути звук', sound:'Звук (M)', unit:'доміно', of:'з',
+         prev:'Попередній візерунок', next:'Наступний візерунок', close:'Закрити підказку', camOn:'Камера', camOffLabel:'Вимкнути жести',
+         opening:n=>`Відкриваємо <em>${n}</em>…`,
+         home:'Domino — галерея', pageTitle:'Галерея — Domino Wave', description:'Штовхни одне — дивись, як падають усі. Інтерактивний 3D-ланцюжок доміно, яким можна керувати жестами руки через камеру.', retry:'Ще раз', onbT:'Керуй хвилею доміно <em>помахом руки</em>', onbHow1:'Проведи долонею справа наліво, ніби протираєш екран, — галерея поїде', onbHow2:'Вкажи пальцем і штовхни — візерунок відкриється. У грі так само штовхаєш доміно', onbCap:'Так ти гортаєш візерунки — помахом долоні', cheatT:'Усі жести', cheatTip:'Тримай руку за 40–60 см від камери й за хорошого світла.', cheat:[['swipeL','Змах справа наліво','наступний візерунок'],['swipeR','Змах зліва направо','попередній візерунок'],['stop','Долоня','зупинити гортання'],['point','Наведи й тицни','відкрити візерунок']], onbLocal:'Лише на цьому пристрої', onbP1:'Відео не записується', onbP2:'Нічого не надсилається', onbP3:'Вимкнеш будь-коли',
+         onb:{ intro:['Керуй хвилею доміно <em>помахом руки</em>','Проведи долонею — і візерунки гортаються.','Увімкнути жести',0,''],
+               ask:['Дозволь <em>камеру</em>','Браузер показав запит біля адресного рядка — натисни «Дозволити».','Чекаю на дозвіл…',1,'Чекаю на дозвіл'],
+               loading:['Вмикаю <em>камеру</em>','Ще кілька секунд — готую розпізнавання руки.','Вмикаю…',1,'Вмикаю'],
+               search:['Покажи <em>долоню</em>','Підніми руку перед камерою — перевірю, чи добре її видно.','Шукаю руку…',1,'Шукаю руку'],
+               slow:['Покажи <em>долоню</em>','Поки не бачу руки. Тримай її за 40–60 см від камери, щоб було видно всю долоню, і додай світла.','Продовжити без перевірки',0,'Шукаю руку'],
+               found:['Бачу <em>руку!</em>','Усе працює — далі керуй жестами.','Почати',0,'Бачу руку'],
+               blocked:['Камеру <em>заблоковано</em>','Натисни значок замка біля адреси сайту, дозволь камеру й спробуй ще раз.','Спробувати ще раз',0,''],
+               nocam:['Камера <em>недоступна</em>','Не вдалося ввімкнути камеру. Перевір, чи вона під’єднана і не зайнята іншою програмою.','Спробувати ще раз',0,''] }, onbPrime:'Браузер запитає доступ до камери — натисни «Дозволити». Передумаєш — перемкнеш у хедері.', onbPrivacy:'Розпізнавання руки працює у твоєму браузері. Відео не записується, не зберігається і нікуди не надсилається.', onbCam:'Увімкнути жести', onbMouse:'Грати мишею або дотиком', cam:{ err:'Розпізнавання руки не запустилось', loading:'Вмикаємо камеру…', search:'Покажи руку', lost:'Руки не видно', blocked:'Камеру заблоковано', on:'Жести увімкнено', off:'Жести вимкнено — грай мишею' },
+         g:{ left:'Гортання ←', right:'Гортання →', point:'Відкриваю…', push:'Клац!', palm:'Стоп' },
+         steps:{ gest:[ ['Підказка','Гортай змахом','Проведи долонею справа наліво, ніби протираєш екран, — галерея поїде.','palm','sway'],
+                        ['Підказка','Долоня — стоп','Покажи відкриту долоню — гортання плавно зупиниться на картці.','stop','stop'],
+                        ['Підказка','Тицни пальцем','Вкажи вказівним пальцем на картку — візерунок відкриється.','push','push'] ],
+                 mouse:[ ['Підказка','Гортай','Тягни вбік, крути коліщатко або тисни ← →.','palm','wave'],
+                         ['Підказка','Клікни на картку','Клікни на центральну картку — візерунок відкриється.','push','push'] ] } },
+    en:{ sub:'Steer the domino wave by hand', eyebrow:'Gallery · 7 patterns', hints:'Hints', title:'Choose your <em>pattern</em>',
+         play:'Play', carousel:'Patterns', pager:'Patterns 1–7', gestures:'Gestures', sound:'Sound (M)', lockTap:'Tap to turn sound on', lockClick:'Click anywhere to turn sound on', unit:'tiles', of:'of',
+         prev:'Previous pattern', next:'Next pattern', close:'Close hint', camOn:'Camera', camOffLabel:'Turn gestures off',
+         opening:n=>`Opening <em>${n}</em>…`,
+         home:'Domino — gallery', pageTitle:'Gallery — Domino Wave', description:'Push one. Watch them all fall. An interactive 3D domino chain you can play with a wave of your hand.', retry:'Retry', onbT:'Steer a wave of dominoes <em>with your hand</em>', onbHow1:'Glide your palm right to left, as if wiping the screen — the gallery moves', onbHow2:'Point and push — the pattern opens. In the game you push the dominoes the same way', onbCap:'This is how you browse the patterns — one wave', cheatT:'All gestures', cheatTip:'Keep your hand 40–60 cm from the camera, in good light.', cheat:[['swipeL','Swipe right to left','next pattern'],['swipeR','Swipe left to right','previous pattern'],['stop','Open palm','stop scrolling'],['point','Point and poke','open a pattern']], onbLocal:'On this device only', onbP1:'No video is recorded', onbP2:'Nothing is sent anywhere', onbP3:'Turn it off any time',
+         onb:{ intro:['Steer a wave of dominoes <em>with your hand</em>','Glide your palm and the patterns turn.','Turn on gestures',0,''],
+               ask:['Allow <em>the camera</em>','Your browser is asking near the address bar — choose “Allow”.','Waiting for permission…',1,'Waiting for permission'],
+               loading:['Starting <em>the camera</em>','A few seconds — getting hand tracking ready.','Starting…',1,'Starting'],
+               search:['Show <em>your palm</em>','Raise your hand in front of the camera so I can check it is visible.','Looking for your hand…',1,'Looking for a hand'],
+               slow:['Show <em>your palm</em>','I can’t see a hand yet. Hold it 40–60 cm from the camera with the whole palm in view, and add some light.','Continue without the check',0,'Looking for a hand'],
+               found:['I see <em>your hand!</em>','All set — use gestures from here.','Start',0,'Hand found'],
+               blocked:['Camera <em>blocked</em>','Click the lock icon next to the site address, allow the camera and try again.','Try again',0,''],
+               nocam:['Camera <em>unavailable</em>','The camera could not start. Check that it is connected and not used by another app.','Try again',0,''] }, onbPrime:'Your browser will ask for camera access — choose “Allow”. Changed your mind? Switch it in the header.', onbPrivacy:'Hand tracking runs in your browser. No video is recorded, stored or sent anywhere.', onbCam:'Turn on gestures', onbMouse:'Play with mouse or touch', cam:{ err:'Hand tracking didn’t start', loading:'Starting camera…', search:'Show your hand', lost:'Hand not visible', blocked:'Camera is blocked', on:'Gestures on', off:'Gestures off — play with the mouse' },
+         g:{ left:'Scrolling ←', right:'Scrolling →', point:'Opening…', push:'Snap!', palm:'Stop' },
+         steps:{ gest:[ ['Hint','Sweep to scroll','Glide your palm right to left, as if wiping the screen — the gallery moves.','palm','sway'],
+                        ['Hint','Open palm — stop','Show your open palm — the scrolling glides to a stop on a card.','stop','stop'],
+                        ['Hint','Poke to open','Point your index finger at a card — the pattern opens.','push','push'] ],
+                 mouse:[ ['Hint','Browse','Drag sideways, scroll or press ← →.','palm','wave'],
+                         ['Hint','Click the card','Click the centre card to open the pattern.','push','push'] ] } },
+  };
+  const COPIES = 4, N = PATTERNS.length * COPIES, STEP = 360 / N;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const still = Q.has('static');
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch(e){} } };
+  // hints come back in every new session: "coach done" only lives until the tab is closed
+  const sess = { get(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }, set(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} } };
+  let lang = Q.get('lang') || store.get('domino.lang') || ((navigator.language||'').toLowerCase().startsWith('uk') ? 'uk' : 'en');
+  let gestures = Q.get('gest') === '1' || (!Q.has('gest') && store.get('domino.gestures') === '1');
+  let coachStep = 0;
+  const doneKey = () => 'domino.coach.done.' + (gestures ? 'gest' : 'mouse');
+  const HINTS_KEY = 'domino.hints';   // '0' = the person switched the hints off: they stay off on EVERY screen (gallery and game, phone and web) until switched on again
+  // a phone held sideways (≤760 × ≤500): the swipe hint does not open by itself — the cards peeking from both sides and the pager already say «swipe»;
+  // the lamp in the header opens it at any moment, and switching the camera gestures on opens the gesture lessons as usual
+  let quietSwipe = !Q.has('coach') && !gestures && innerWidth <= 760 && innerHeight <= 500;
+  let coachOpen = Q.has('coach') ? Q.get('coach') !== '0' : (store.get(HINTS_KEY) !== '0' && !quietSwipe);
+  const st = { rot: -2 * STEP, spread: 1, lift: 0, zoom: 0 };   // start: Heart in the centre
+  let R = 2000, S = 1, active = -1, interactive = false, mobile = false;
+
+  const wheel = document.getElementById('wheel'), stage = document.getElementById('stage');
+  const items = [];
+  for (let i = 0; i < N; i++) {
+    const p = PATTERNS[i % PATTERNS.length];
+    const item = document.createElement('div'); item.className = 'item';
+    const slot = document.createElement('button'); slot.className = 'slot'; slot.type = 'button';
+    if (i >= PATTERNS.length) { slot.tabIndex = -1; slot.setAttribute('aria-hidden', 'true'); }
+    slot.innerHTML = `<span class="card"><span class="ph"><img data-id="${p.id}" alt="" draggable="false"></span><span class="cap"><span class="nm"></span><span class="end"><span class="qty"></span><span class="go"><span class="gl"></span><b><svg width="11" height="11" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M9 7h8v8" stroke="#2A2825" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></b></span></span></span></span>`;
+    slot.addEventListener('click', () => { if (!moved) onCardClick(i); });
+    item.appendChild(slot); wheel.appendChild(item);
+    items.push({ item, slot, card: slot.firstElementChild, p, i });
+  }
+  const dots = document.getElementById('dots');
+  PATTERNS.forEach((p, k) => { const b = document.createElement('button'); b.className = 'fx'; b.addEventListener('click', () => goToPattern(k)); dots.appendChild(b); });
+
+  // a phone has no wheel, arrows, Enter or M key: its hints and labels speak in swipes and taps
+  const TOUCH = matchMedia('(pointer:coarse)').matches;
+  if (TOUCH) {
+    T.uk.steps.mouse = [ ['Підказка','Гортай','Свайпни вбік — галерея поїде за пальцем.','palm','wave'], ['Підказка','Торкнися картки','Торкнися центральної картки — візерунок відкриється.','push','push'] ];
+    T.en.steps.mouse = [ ['Hint','Browse','Swipe sideways — the gallery follows your finger.','palm','wave'], ['Hint','Tap the card','Tap the centre card to open the pattern.','push','push'] ];
+    for (const l of ['uk', 'en']) T[l].sound = T[l].sound.replace(/ \(M\)/, '');
+    T.uk.onbMouse = 'Грати дотиком'; T.en.onbMouse = 'Play by touch';   // there is no mouse on a phone
+  }
+  // v37: on a touch screen no text mentions the mouse («грай мишею чи дотиком» → «грай дотиком», «click» → «tap»)
+  if (TOUCH) { const touchify = o => { for (const k in o) { const v = o[k]; if (typeof v === 'string') o[k] = v.replace(/мишею (чи|або) дотиком/g, 'дотиком').replace(/грай мишею/g, 'грай дотиком').replace(/with (the )?mouse or touch/g, 'by touch').replace(/with the mouse/g, 'by touch').replace(/^Click the lock icon/, 'Tap the lock icon'); else if (v && typeof v === 'object') touchify(v); } }; touchify(T); }
+  const qty = p => `${p.n} ${T[lang].unit}`;
+  function applyLang() {
+    const ob = document.getElementById('onb'); if (ob && !ob.hidden) onbSet(onbPhase);
+    const t = T[lang]; document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+    try { renderLock(); } catch (e) {}
+    document.querySelectorAll('[data-t]').forEach(el => el.textContent = t[el.dataset.t]);
+    document.querySelectorAll('[data-th]').forEach(el => el.innerHTML = t[el.dataset.th]);
+    document.querySelectorAll('[data-t-label]').forEach(el => el.setAttribute('aria-label', t[el.dataset.tLabel]));
+    { const hb = document.getElementById('hintsB'); if (hb) hb.title = t.hints; }
+    document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-checked', String(b.dataset.lang === lang)));
+    items.forEach(({ slot, p }) => { slot.querySelector('.nm').textContent = p[lang]; slot.querySelector('.qty').textContent = qty(p); slot.querySelector('.gl').textContent = t.play; slot.setAttribute('aria-label', `${p[lang]}, ${qty(p)}`); });
+    [...dots.children].forEach((b, k) => b.setAttribute('aria-label', `${PATTERNS[k][lang]} — ${k + 1} ${t.of} 7`));
+    renderCoach(); updateActive(true); if (gestures) setCam(camState);
+    store.set('domino.lang', lang);
+  }
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => { lang = b.dataset.lang; applyLang(); }));
+
+  // sound (M key)
+  const sound = document.getElementById('sound');
+  // the choice is remembered (shared with the game page), so «sound off» survives moving between patterns
+  const applyMute = m => { sound.setAttribute('aria-pressed', String(!m)); if (window.DWSfx) { DWSfx.muted = m; if (!m) DWSfx.unlock(); } try { renderLock(); } catch (e) {} };
+  const toggleSound = () => { const m = sound.getAttribute('aria-pressed') === 'true'; store.set('domino.muted', m ? '1' : '0'); applyMute(m); };
+  sound.onclick = toggleSound; applyMute(store.get('domino.muted') === '1');
+  // «tap to enable sound»: only in hands-free mode (nothing else gives the browser a tap) while sound is wanted and the context is still asleep
+  let sndLocked = false;
+  const lockChip = document.getElementById('sndLock'), coarse = matchMedia('(pointer:coarse)');
+  const renderLock = () => {
+    const show = !!(gestures && sndLocked && sound.getAttribute('aria-pressed') === 'true');
+    document.getElementById('sndLockT').textContent = T[lang][coarse.matches ? 'lockTap' : 'lockClick'];
+    lockChip.classList.toggle('on', show); lockChip.tabIndex = show ? 0 : -1; lockChip.setAttribute('aria-hidden', String(!show));
+    sound.classList.toggle('nudge', show);
+  };
+  lockChip.onclick = () => { if (window.DWSfx) DWSfx.unlock(); };
+  if (window.DWSfx && DWSfx.watchLock) DWSfx.watchLock(l => { sndLocked = !!l; renderLock(); });
+  if (gestures && store.get('domino.muted') !== '1' && window.DWSfx) DWSfx.unlock();   // wake it if the browser allows, and create it so the chip can tell when it cannot
+
+  // ---- camera window: loading → search → tracking · lost · blocked ----
+  const ICONS = {
+    palm:'<path d="M8 13V5.5a1.5 1.5 0 013 0V11m0-6.5v-1a1.5 1.5 0 013 0V11m0-6a1.5 1.5 0 013 0v6m0-3.5a1.5 1.5 0 013 0V15a7 7 0 01-7 7h-1.2a6 6 0 01-4.6-2.15L3.4 16.3a1.6 1.6 0 012.3-2.2L8 16"/>',
+    point:'<path d="M9.5 17V4a1.5 1.5 0 013 0v8M12.5 12v-1a1.5 1.5 0 013 0v1.5M15.5 12a1.5 1.5 0 013 0v1M18.5 13a1.5 1.5 0 013 0v3a6 6 0 01-6 6h-1.6a6 6 0 01-4.6-2.15L3.6 16.6a1.6 1.6 0 012.3-2.2L9.5 17"/>',
+  };
+  ICONS.stop = ICONS.point;
+  const TILE = {
+    palm: ICONS.palm + '<path d="M4.2 4.5c-.9.9-1.4 2-1.5 3.2M2.8 3c-1.3 1.3-2 3-2.1 4.7" stroke-width="1.1"/>',
+    point: ICONS.point + '<path class="arc" d="M7 1.6c-.9.9-1.4 2.1-1.4 3.4M15 1.6c.9.9 1.4 2.1 1.4 3.4" stroke-width="1.1"/><path class="arc b" d="M4.8 0C3.5 1.4 2.8 3.1 2.8 5M17.2 0c1.3 1.4 2 3.1 2 5" stroke-width="1.1"/>',
+    pinch: ICONS.point + '<path d="M2.4 1.4l3.2 3.2M5.6 2.2v2.4H3.2M1.4 9.6l3.2-3.2M2.2 6.4h2.4v2.4" stroke-width="1.1"/>',
+    stop: ICONS.palm,
+    swipeL: '<g transform="translate(1.9 -.6) scale(.84)">' + ICONS.palm + '</g><path d="M20.5 22.2H6.5M9.9 19.4l-3.4 2.8 3.4 2.8" stroke-width="1.2"/>',
+    swipeR: '<g transform="translate(1.9 -.6) scale(.84)">' + ICONS.palm + '</g><path d="M3.5 22.2h14M14.1 19.4l3.4 2.8-3.4 2.8" stroke-width="1.2"/>',
+    spread: ICONS.palm + '<path d="M3.6 4.4L.8 1.6M.8 4V1.6h2.4M20.4 4.4l2.8-2.8M20.8 1.6h2.4V4" stroke-width="1.1"/>',
+    push: ICONS.point + '<circle class="rip" cx="11" cy="3.4" r="3.4" stroke-width="1"/>',
+  };
+  const tileSVG = k => `<svg width="64" height="64" viewBox="-1 -1 26 26" fill="none" stroke="#2A2825" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${TILE[k]}</svg>`;
+
+  // hand landmarks: wrist + (base, tip) per finger, 76×76 box, mirrored in CSS
+  const POSE = {
+    palm:  [38,66, 26,58,14,52, 30,48,22,30, 36,44,35,20, 44,44,48,22, 50,50,60,36],
+    point: [38,66, 29,57,25,50, 32,46,31,18, 39,46,41,53, 45,48,47,55, 50,52,51,58],
+    pinch: [38,66, 27,57,24,40, 31,47,25,38, 37,44,38,22, 44,45,48,26, 50,50,58,38],
+  };
+  POSE.push = POSE.point;
+  const hp = POSE.palm.slice();
+  const bonesG = document.getElementById('bones'), jtsG = document.getElementById('jts'), rip = document.getElementById('rip');
+  function drawHand() {
+    let b = '', j = `<circle cx="${hp[0]}" cy="${hp[1]}" r="2.6"/>`;
+    for (let f = 0; f < 5; f++) {
+      const bx = hp[2 + f * 4], by = hp[3 + f * 4], tx = hp[4 + f * 4], ty = hp[5 + f * 4];
+      b += `<path d="M${hp[0]} ${hp[1]} L${bx} ${by} L${tx} ${ty}"/>`;
+      j += `<circle cx="${bx}" cy="${by}" r="2"/><circle cx="${tx}" cy="${ty}" r="2.4"/>`;
+    }
+    bonesG.innerHTML = b; jtsG.innerHTML = j;
+    rip.setAttribute('cx', hp[8]); rip.setAttribute('cy', hp[9]);
+  }
+  let live = false;   // real hand tracking draws the landmarks itself
+  function pose(name) { if (live) return; gsap.to(hp, { endArray: POSE[name], duration: reduce ? 0 : .45, ease: 'power3.out', onUpdate: drawHand }); }
+  drawHand();
+
+  const gestBtn = document.getElementById('gest'), cam = document.getElementById('cam'), dock = document.getElementById('dock'), camdot = document.getElementById('camdot'), camMsg = document.getElementById('camMsg');
+  let camState = 'tracking', camTimers = [], msgT = null;
+  const camLater = (fn, ms) => camTimers.push(setTimeout(fn, reduce ? Math.min(ms, 400) : ms));
+  function setCam(state, msg) {
+    camState = state; cam.dataset.state = state; camdot.dataset.state = state; gestBtn.dataset.cam = state;
+    const c = T[lang].cam;
+    document.getElementById('blkT').textContent = state === 'error' ? c.err : c.blocked;
+    clearTimeout(msgT);
+    camMsg.textContent = state === 'error' ? '' : msg != null ? msg : ({ loading: c.loading, search: c.search, lost: c.lost }[state] || '');
+    if (state === 'tracking' && msg) msgT = setTimeout(() => camMsg.textContent = '', 1600);
+    if (state !== 'tracking' && state !== 'loading') document.getElementById('live').textContent = camMsg.textContent || c.blocked;
+    if (mobile && gestures && (state === 'lost' || state === 'blocked')) toastMsg(state === 'lost' ? c.lost : c.blocked);
+    demoSync();
+  }
+  function setGestures(on, how) {
+    camTimers.forEach(clearTimeout); camTimers = [];
+    gestures = on; store.set('domino.gestures', on ? '1' : '0');
+    if (on && quietSwipe) { quietSwipe = false; coachOpen = store.get(HINTS_KEY) !== '0'; }
+    try { if (on && window.DWSfx && sound.getAttribute('aria-pressed') === 'true') DWSfx.unlock(); renderLock(); } catch (e) {}
+    gestBtn.setAttribute('aria-pressed', String(on));
+    cam.hidden = !on; camdot.classList.toggle('on', on); helpB.hidden = !on; document.body.classList.toggle('cam-on', on); if (!on) cheatOpen(false);
+    if (on) {
+      if (window.DWHands && !Q.has('shot')) { if (!DWHands.running) { setCam('loading'); if (how === 'defer') camStartLater = true; else DWHands.start(); } }
+      else if (how === 'instant') setCam('tracking');
+      else { setCam('loading'); camLater(() => setCam('search'), 1300); camLater(() => { setCam('tracking', T[lang].cam.on); pose('palm'); }, 2900); }
+    } else if (window.DWHands) { DWHands.stop(); live = false; }
+    coachStep = 0; renderCoach(); demoSync();   // the hints and the camera are independent: closing one never closes the other
+  }
+  gestBtn.onclick = () => { setGestures(!gestures); store.set('domino.choice', gestures ? 'camera' : 'mouse'); if (!gestures) toastMsg(T[lang].cam.off); };
+  let how0 = Q.get('perm') || '';
+  document.getElementById('camOff').onclick = () => { setGestures(false); store.set('domino.choice', 'mouse'); toastMsg(T[lang].cam.off); };
+  document.getElementById('camRetry').onclick = () => { how0 = ''; setGestures(true); };
+
+  // coachmark — first visit only; 5 gesture steps or 2 mouse steps
+  const coach = document.getElementById('coach'), cTile = document.getElementById('cTile');
+  // bottom bar (pager + author credit + social links, one grid in CSS): while the hint card is open it takes the credit's place on phones and tablets
+  const bar = document.getElementById('bar');
+  const measureAuthorCredit = () => { bar.classList.toggle('has-coach', !coach.hidden); document.body.classList.toggle('has-hint', !coach.hidden); };
+  new MutationObserver(measureAuthorCredit).observe(coach, { attributes:true, attributeFilter:['hidden'] });
+  measureAuthorCredit();
+  let shownKey = '';
+  function renderCoach(animate) {
+    if (TOUCH && !gestures && coachStep < 1) coachStep = 1;   // v36: on a touch screen the gallery hint starts at «Торкнися картки» — swiping needs no lesson
+    const list = T[lang].steps[gestures ? 'gest' : 'mouse'];
+    const s = list[Math.min(coachStep, list.length - 1)];
+    const key = (gestures ? 'g' : 'm') + coachStep;
+    const seen = (SEEN[seenKey(coachStep)] || 0) >= 2, open = coachOpen && !seen;   // a hint steps aside once the person has done the move twice
+    const paint = () => {
+      document.getElementById('cStep').textContent = s[0]; document.getElementById('cTitle').textContent = s[1]; document.getElementById('cBody').textContent = s[2];
+      if (cTile.dataset.k !== s[3] || cTile.dataset.a !== s[4]) { cTile.innerHTML = tileSVG(s[3]); cTile.dataset.k = s[3]; cTile.dataset.a = s[4]; }
+    };
+    if (animate && key !== shownKey && !reduce && coachOpen) {
+      gsap.timeline().to(['#cTxt', '#cTile'], { opacity: 0, y: -6, duration: .18, ease: 'power2.in' })
+        .add(paint).fromTo(['#cTxt', '#cTile'], { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .35, ease: 'power3.out', clearProps: 'transform,opacity' });
+    } else paint();
+    shownKey = key;
+    coach.hidden = !open;
+    hintsB.setAttribute('aria-pressed', String(open));   // lit while a hint is on screen
+    dock.classList.toggle('with-coach', open);
+    dock.classList.toggle('with-cam', gestures && open);
+    dock.hidden = !open && !gestures;
+    if (typeof layout === 'function' && wheel.style.top) requestAnimationFrame(layout);
+    document.body.classList.toggle('cam-solo', gestures && !open);
+    demoSync();
+  }
+  const closeCoach = () => { coachOpen = false; store.set(HINTS_KEY, '0'); renderCoach(); };
+  document.querySelectorAll('[data-close-coach]').forEach(b => b.onclick = closeCoach);
+  // the header button brings the hints back at any moment (closing a card is never a one-way door): it restarts the lesson for the current mode
+  const hintsB = document.getElementById('hintsB');
+  hintsB.onclick = () => {
+    if (!coach.hidden) return closeCoach();
+    for (const k of Object.keys(SEEN)) if (k[0] === (gestures ? 'G' : 'M')) delete SEEN[k];
+    try { sess.set('domino.seen', JSON.stringify(SEEN)); } catch (e) {}
+    quietSwipe = false; coachOpen = true; store.set(HINTS_KEY, '1'); sess.set(doneKey(), ''); coachStep = 0; renderCoach(true);
+    document.getElementById('live').textContent = T[lang].hints;
+  };
+  // the coach is contextual: it always shows the next useful gesture for what is happening right now
+  // (scrolling → how to stop; stopped → how to open; idle → how to scroll), and it never counts steps
+  // how often each hint has already been followed: teach the first times, then only remind with a pill
+  const SEEN = (() => { try { return JSON.parse(sess.get('domino.seen') || '{}'); } catch (e) { return {}; } })();
+  const seenKey = n => (gestures ? 'G' : 'M') + n;
+  function learn(n) { const k = seenKey(n); SEEN[k] = (SEEN[k] || 0) + 1; try { sess.set('domino.seen', JSON.stringify(SEEN)); } catch (e) {} }
+  function setCtx(n, mode) {
+    if (!coachOpen || (mode && mode !== (gestures ? 'g' : 'm')) || coachStep === n) return;
+    clearTimeout(setCtx._t); setCtx._t = setTimeout(() => {
+      if (n > coachStep) learn(coachStep);   // moving on = the previous move was actually done
+      coachStep = n; renderCoach(true);
+    }, 250);
+  }
+  const onBrowse = () => { if (!gestures) setCtx(1, 'm'); };
+
+  // pinch-zoom on the centre card
+  let zoomed = false;
+  function setZoom(on) {
+    if (zoomed === on) return; zoomed = on; document.body.classList.toggle('zoomed', on);
+    gsap.to(st, { zoom: on ? 1 : 0, duration: still ? 0 : .55, ease: 'power3.inOut', onUpdate: render });
+  }
+
+  // gesture simulator → same actions as mouse / keyboard
+  function gesture(g) {
+    if (!gestures) setGestures(true, 'instant');
+    if (camState !== 'tracking') setCam('tracking');
+    pose((g === 'point' || g === 'push') ? 'point' : 'palm');
+    if (window.DWSfx) DWSfx.unlock();
+    setCam('tracking', T[lang].g[g]);
+    if (g === 'left' || g === 'right') { setZoom(false); drift(g === 'right' ? 1 : -1); }
+    if (g === 'palm' && stopDrift(() => setCtx(2, 'g'))) return;
+    if (g === 'palm') setCtx(2, 'g');
+    if (g === 'point' && stopDrift(() => setCtx(2, 'g'))) return;   // poking at a moving gallery just stops it
+    if (g === 'point') { const sl = items[active] && items[active].slot; if (sl && !reduce) gsap.fromTo(sl, { y: 0 }, { y: -8, duration: .16, yoyo: true, repeat: 1, ease: 'power2.out' }); setZoom(false); openPattern(); }
+    if (g === 'push' && stopDrift(() => openPattern())) return;
+    if (g === 'push') { if (!reduce) gsap.fromTo(rip, { attr: { r: 2 }, opacity: 1 }, { attr: { r: 12 }, opacity: 0, duration: .6, ease: 'power2.out' }); setZoom(false); openPattern(); }
+  }
+  function toastMsg(html) { const t = document.getElementById('toast'); t.innerHTML = html; t.classList.add('on'); clearTimeout(toastMsg._t); toastMsg._t = setTimeout(() => t.classList.remove('on'), 1600); }
+  // ---- the game opens in a frame over the gallery while the camera is on, so the camera and the hand tracker keep
+  // running: nothing reconnects between the gallery and a pattern. Without a camera — or if the frame does not
+  // answer — it is the plain page navigation it always was.
+  let gameOpen = false;
+  const helpB = document.getElementById('helpB'), cheatEl = document.getElementById('cheat');
+  const cheatOpen = on => { if (on) { const d = document.getElementById('dock'); } cheatEl.hidden = !on; helpB.setAttribute('aria-expanded', String(on)); if (on) { document.getElementById('cheatH').textContent = T[lang].cheatT; document.getElementById('cheatTip').textContent = T[lang].cheatTip; document.getElementById('cheatL').innerHTML = T[lang].cheat.map(c => `<li>${tileSVG(c[0]).replace(/width="\d+" height="\d+"/, 'width="34" height="34"')}<p style="margin:0"><em class="cn">${c[1]}</em><span>${c[2]}</span></p></li>`).join(''); } };
+  helpB.onclick = () => cheatOpen(cheatEl.hidden);
+  addEventListener('pointerdown', e => { if (!cheatEl.hidden && !e.target.closest('#cheat,#helpB')) cheatOpen(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') cheatOpen(false); });
+  window.DWShell = (() => {
+    let frame = null, ready = false, failT = 0, subs = [];
+    const drop = win => { subs = subs.filter(([w, e, g]) => { if (w !== win) return true; DWHands.off(e, g); return false; }); };
+    function hands(win) {   // called by game.html inside the frame: its DWHands is this proxy of ours
+      if (!frame || !window.DWHands) return null;
+      hello(); document.getElementById('toast').classList.remove('on');
+      drop(win); win.addEventListener('pagehide', () => drop(win));
+      const copy = v => { const n = win.document.createElement('video'); n.muted = true; n.playsInline = true; n.autoplay = true; n.srcObject = v.srcObject; n.play().catch(() => {}); return n; };
+      const api = {
+        on(e, f) { const g = d => f(e === 'video' ? copy(d) : d); subs.push([win, e, g]); DWHands.on(e, g);
+          if (e === 'video' && DWHands.video && DWHands.video.srcObject) win.setTimeout(() => g(DWHands.video), 0);
+          return api; },
+        off() { return api; }, start: () => DWHands.start(), stop: () => DWHands.stop(), draw: DWHands.draw, overlay() {}, warm() {},
+        get state() { return DWHands.state; }, get face() { return DWHands.face; }, get video() { return DWHands.video; },
+        get running() { return DWHands.running; }, get pose() { return DWHands.pose; }, get dbg() { return DWHands.dbg; }, debug: DWHands.debug,
+      };
+      return api;
+    }
+    const shown = () => { if (frame) { frame.classList.add('on'); document.getElementById('toast').classList.remove('on'); } };
+    const hello = () => { ready = true; clearTimeout(failT); };   // the first line of game.html: the frame did load
+    function open(url) {
+      if (!window.DWHands || !DWHands.running || frame || Q.has('noframe')) return false;
+      frame = document.createElement('iframe'); frame.className = 'gameframe'; frame.title = 'Domino Wave'; frame.setAttribute('allow', 'autoplay; fullscreen');
+      ready = false; gameOpen = true; frame.src = url; document.body.appendChild(frame);
+      failT = setTimeout(() => { if (!ready) { close(); location.href = url; } }, 5000); setTimeout(shown, 7000);
+      try { history.pushState({ dwGame: 1 }, ''); } catch (e) {}
+      return true;
+    }
+    function close(fromPop) {
+      if (!frame) return;
+      clearTimeout(failT); const f = frame; frame = null; gameOpen = false;
+      try { drop(f.contentWindow); } catch (e) {}
+      f.classList.remove('on'); setTimeout(() => f.remove(), 280);
+      if (!fromPop) try { if (history.state && history.state.dwGame) history.back(); } catch (e) {}
+      // the gallery picks up whatever changed inside: the camera switch and the pattern the player ended on
+      if (window.DWHands && gestures !== DWHands.running) setGestures(DWHands.running);
+      const k = PATTERNS.findIndex(p => p.id === store.get('domino.pattern'));
+      if (k >= 0 && k !== active % PATTERNS.length) goToPattern(k);
+      try { window.focus(); } catch (e) {}
+      setTimeout(() => { try { syncShared(); } catch (e) {} }, 0);
+    }
+    addEventListener('popstate', () => close(true));
+    return { hands, hello, shown, open, close, get open_() { return !!frame; } };
+  })();
+
+  // Sound, language and the camera switch live in one shared store. The gallery stays alive underneath the framed game and in the
+  // back/forward cache, so whatever was changed over there is re-read here — the icons must never disagree with the real state.
+  function syncShared() {
+    const muted = store.get('domino.muted') === '1';
+    if ((sound.getAttribute('aria-pressed') === 'true') === muted || (window.DWSfx && !!DWSfx.muted !== muted)) applyMute(muted);
+    const l = store.get('domino.lang');
+    if (l && l !== lang && T[l]) { lang = l; applyLang(); }
+    const hOn = store.get(HINTS_KEY) !== '0';
+    if (hOn !== coachOpen && !Q.has('coach') && !quietSwipe) { coachOpen = hOn; renderCoach(); }   // hints switched on/off over in the game
+    const g = store.get('domino.gestures') === '1';
+    if (!gameOpen && g !== gestures) setGestures(g, 'instant');
+    gestBtn.setAttribute('aria-pressed', String(gestures));
+  }
+  addEventListener('storage', e => { if (!e.key || /^domino\.(muted|lang|gestures|hints)$/.test(e.key)) syncShared(); });
+  addEventListener('pageshow', e => { if (e.persisted) { syncShared(); if (gestures && window.DWHands && !DWHands.running && !Q.has('shot')) { setCam('loading'); DWHands.start(); } } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) syncShared(); });
+  addEventListener('focus', syncShared);
+  // ---- real hand tracking (js/hands.js) → the same actions as the gesture demo ----
+  if (window.DWHands) {
+    const dbg = document.createElement('div'); dbg.className = 'dbg'; dbg.hidden = !DWHands.debug; cam.appendChild(dbg);
+    let greeted = false;
+    DWHands.on('state', ({ state, info }) => {
+      if (DWHands.debug) dbg.textContent = state + (info ? ' · ' + info : '');
+      if (!gestures) return;
+      const c = T[lang].cam;
+      if (state === 'ask' || state === 'loading') setCam('loading');
+      else if (state === 'search') setCam('search');
+      else if (state === 'tracking') { setCam('tracking', greeted ? '' : c.on); greeted = true; }
+      else if (state === 'lost') setCam('lost');
+      else if (state === 'blocked' || state === 'nocam') setCam('blocked');
+      else if (state === 'error') { document.getElementById('blkI').textContent = (info || '').slice(0, 110); setCam('error'); }
+    });
+    DWHands.on('video', v => { const mine = document.createElement('video'); mine.muted = true; mine.playsInline = true; mine.autoplay = true; mine.srcObject = v.srcObject; cam.prepend(mine); mine.play().catch(() => {}); cam.classList.add('live-on'); if (DWHands.debug) DWHands.overlay(cam); });
+    DWHands.on('state', ({ state }) => { if (state === 'off') { cam.classList.remove('live-on'); cam.querySelectorAll('video,svg.lm').forEach(v => v.remove()); } });
+    let palmHold = 0, palmX = null, lastSwipeT = 0;
+    DWHands.on('frame', ({ hand, fps, pose: p }) => {
+      if (!gestures || gameOpen) return; live = true; DWHands.draw(bonesG, jtsG, hand);
+      // a steady open palm always stops the glide — even straight after a wipe, when the one-shot palm event has already been spent
+      if (p === 'palm' && hand && (DR.raf || DR.v > 0) && performance.now() - lastSwipeT > 450) {
+        const x = hand[0].x;
+        palmHold = (palmX == null || Math.abs(x - palmX) < .01) ? palmHold + 1 : 0; palmX = x;
+        if (palmHold >= 7) { palmHold = 0; gesture('palm'); }
+      } else { palmHold = 0; palmX = null; }
+      if (DWHands.debug) dbg.textContent = `${fps} fps · ${hand ? 'hand' : 'no hand'} · ${p}${DWHands.face ? ' · ' + DWHands.face : ''}`;
+    });
+    DWHands.on('gesture', ({ type }) => {
+      if (!gestures || gameOpen) return;
+      if (type === 'swipe-left') { lastSwipeT = performance.now(); gesture('right'); }   // flick to the left = turn the page forward
+      else if (type === 'swipe-right') { lastSwipeT = performance.now(); gesture('left'); }
+      else if (type === 'palm') gesture('palm');
+      else if (type === 'point') gesture('point');
+      else if (type === 'flick') gesture('push');
+    });
+  }
+
+  // demo panel
+  const demoP = document.getElementById('demoP'), demoT = document.getElementById('demoT');
+  demoT.onclick = () => { demoP.hidden = !demoP.hidden; demoT.setAttribute('aria-expanded', String(!demoP.hidden)); };
+  demoP.querySelectorAll('[data-g]').forEach(b => b.onclick = () => gesture(b.dataset.g));
+  demoP.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    const c = b.dataset.c;
+    if (c === 'off') return setGestures(false);
+    if (!gestures) setGestures(true, 'instant');
+    camTimers.forEach(clearTimeout); camTimers = []; setCam(c); if (c === 'tracking') pose('palm');
+  });
+  demoP.querySelectorAll('[data-k]').forEach(b => b.onclick = () => {
+    const k = b.dataset.k; setZoom(false);
+    if (k === 'off') { coachOpen = false; renderCoach(); return; }
+    const g = k[0] === 'g'; if (g !== gestures) setGestures(g, 'instant');
+    coachOpen = true; coachStep = +k[1]; renderCoach(true);
+  });
+  document.getElementById('restart').onclick = () => { ['domino.choice', 'domino.hints', 'domino.coach.done', 'domino.coach.done.mouse', 'domino.coach.done.gest', 'domino.gamecoach.done', 'domino.gamecoach.done.mouse', 'domino.gamecoach.done.gest', 'domino.gestures', 'domino.pattern'].forEach(k => { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) {} }); };
+  function demoSync() {
+    if (!demoP) return;
+    demoP.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', String(gestures ? b.dataset.c === camState : b.dataset.c === 'off')));
+    demoP.querySelectorAll('[data-k]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === 'off' ? !coachOpen : coachOpen && b.dataset.k === (gestures ? 'g' : 'm') + coachStep)));
+  }
+
+  let wide = false;   // the card is stretched across the screen (a phone, or a tablet held upright)
+  let maxK = Infinity;   // how many card-steps from the centre the cards stay visible (only a very low, wide window needs less: the far cards then dissolve sideways)
+  let layoutLater = false;   // v35: a layout asked for while the cards are still flying in is held back: measured mid-flight (cards 70 px low and tilted) it shrinks the whole row
+  let camStartLater = false;   // v39: a returning hands-free visitor's camera (cold: WASM + model, not yet loaded) is started only once the intro settles, below
+  function layout() {
+    if (introOn) { layoutLater = true; return; }
+    const vw = innerWidth, vh = innerHeight; mobile = vw <= 760;   // the same edge as the CSS phone rules (max-width:760px)
+    const big = !mobile && vw < 1100 && vh > vw * 1.05; wide = mobile || big;   // a tablet held upright: the card stretches across the screen and down to the pager, like on a phone
+    document.body.classList.toggle('short', mobile && vh < 700);
+    const tablet = !mobile && vw < 1100;
+    const cw = mobile ? 300 : 460; let ph = mobile ? 350 : 288;
+    document.documentElement.style.setProperty('--cw', cw + 'px');
+    document.documentElement.style.setProperty('--ph', ph + 'px');
+    items.forEach(({ slot, p }) => { slot.querySelector('img').src = mobile || big ? `img/m/${p.id}.webp` : `img/${p.id}.webp`; });
+    S = mobile ? (vw * .90) / cw : big ? (vw * .88) / cw : tablet ? Math.min(1.25, vw * .66 / cw) : Math.min(1.34, Math.max(.9, Math.min(vw / 1440, vh / 900) * 1.26));   // v27: larger cards
+    // the bottom bar (pager + author credit + social links, ONE grid in CSS) is the floor of the layout: the cards are fitted above its top edge.
+    // Where the hint card sits low on the screen it lifts the bar above itself (phones, narrow tablets), takes the pager's place (a small phone held sideways)
+    // or stands in the corner (a phone held sideways) — then the bar and the cards move into the free area beside it.
+    const rs = document.documentElement.style;
+    measureAuthorCredit(); bar.classList.remove('bar-off'); rs.setProperty('--bar-lift', '0px'); rs.setProperty('--bar-right', '0px');
+    const bcs = getComputedStyle(bar), bm = parseFloat(bcs.bottom) || 16, bl = parseFloat(bcs.left) || 16;
+    const dk = document.getElementById('dock'), dr = dk && !dk.hidden ? dk.getBoundingClientRect() : null;
+    const pW = document.querySelector('.pager').offsetWidth || 308;
+    let cx = vw / 2, tinyDock = false;
+    if (dr && dr.width > 2 && dr.height > 2 && dr.top > vh * .5) {
+      if (dr.left < vw * .5) {   // the card runs across the bottom
+        if (vh <= 500 && vw < 720) { tinyDock = true; bar.classList.add('bar-off'); }   // a small phone held sideways: the card takes the pager's place
+        else rs.setProperty('--bar-lift', Math.max(0, vh - dr.top + 8 - bm) + 'px');   // the bar rises right above the card's real top edge
+      } else if (vw / 2 + Math.max(cw * S, pW) / 2 + 16 > dr.left) {   // the card stands in the bottom-right corner and would reach the cards or the pager
+        const edge = dr.left - 16;
+        rs.setProperty('--bar-right', Math.max(0, vw - edge - bl) + 'px');
+        cx = (bl + edge) / 2; S = Math.min(S, (edge - bl - 12) / cw);
+      }
+    }
+    const barTop = tinyDock ? dr.top : bar.getBoundingClientRect().top;
+    // the centre card sits in the middle of the free space between the title and the bottom bar, never touching the title
+    const heroB = document.querySelector('.hero').getBoundingClientRect().bottom, gap = mobile || big ? 10 : vh <= 500 ? 18 : 40;   // v29: phones — 10 px between the card and the bar (was 18)
+    const dockUp = !!(dr && dr.width > 2 && dr.height > 2 && dr.bottom < vh * .5 && vh >= vw && !mobile);   // v36: an upright tablet — the hint card / camera stands top-right
+    const top0 = dockUp ? Math.max(heroB + gap, dr.bottom + 16) : heroB + gap, bot0 = barTop - gap, topH = heroB + gap;
+    // phones: the card keeps its width-based size (so its text stays readable) and the picture gives up height first; only then the whole card shrinks
+    const capH = mobile ? 80 : 48; let unit = ph + 20 + capH;
+    const landscape = vh <= 500; if (landscape) S = Math.min(S, .7);
+    if (big) { ph = Math.max(190, Math.min(Math.round(cw * 1.25), Math.floor((bot0 - topH) / S) - 20 - capH)); document.documentElement.style.setProperty('--ph', ph + 'px'); unit = ph + 20 + capH; }   // the picture takes all the height there is
+    if ((mobile || landscape) && unit * S > bot0 - top0) {
+      ph = Math.max(landscape ? 100 : 190, Math.min(ph, Math.floor((bot0 - top0) / S) - 20 - capH));
+      document.documentElement.style.setProperty('--ph', ph + 'px'); unit = ph + 20 + capH;
+    }
+    if (unit * S > bot0 - top0) S = Math.max(mobile && !landscape ? .55 : .3, (bot0 - top0) / unit);   // (a phone held sideways may shrink further: there the card must never reach the title)
+    // No card — the side ones included — may touch anything on the bar (the credit, the links, the pager). The side cards droop on the wheel, so measure the
+    // real corners of every card (cut to the screen) in the resting pose, strip by strip above each bar element; if the room is too small shrink the whole
+    // row a little, then place it as high as the room allows. Nothing fades and nothing is clipped: the area under the credit and the links stays clear.
+    const gapV = mobile || big ? 10 : vh <= 500 ? 12 : 16, sMin = (mobile || big) && !landscape ? .55 : .3, padX = 12;
+    const barEls = [];
+    if (tinyDock) barEls.push({ l: 0, r: vw, t: dr.top });
+    else {
+      bar.querySelectorAll('.author-copy p, .author-link, .pager .arrow, .pager .dots').forEach(e => {
+        if (!e.getClientRects().length) return;
+        let r; if (e.matches('.author-copy p')) { const g = document.createRange(); g.selectNodeContents(e); r = g.getBoundingClientRect(); } else r = e.getBoundingClientRect();
+        if (r.width > 2 && r.height > 2) barEls.push({ l: r.left, r: r.right, t: r.top });
+      });
+      if (!barEls.length) barEls.push({ l: 0, r: vw, t: barTop });
+    }
+    const setR = () => { R = (cw * S + (mobile || big ? 18 : 56)) / (STEP * Math.PI / 180); wheel.style.left = cx + 'px'; };
+    let drops = [];
+    const slack = () => {   // the room left above the tightest bar element (px; negative = a card would touch it)
+      setR(); wheel.style.top = R + 'px'; render(true);
+      const Q = cardQuads(); drops = barEls.map(e => lowestIn(Q, e.l - padX, e.r + padX));   // per bar element: px from the centre line (y = 0) down to the lowest card pixel above it
+      let m = 1e9; barEls.forEach((e, n) => { if (drops[n] > -1e8) m = Math.min(m, e.t - gapV - top0 - (unit * S / 2 + drops[n])); });
+      return m;
+    };
+    const phMin = mobile || big ? 190 : landscape ? 100 : 210, S0 = S, ph0 = ph;
+    // 1) the picture gives up height first (the card keeps its width and its text), 2) only then the whole row shrinks a little
+    const fit = () => {
+      let r = slack();
+      while (r < 0 && ph > phMin) { ph = Math.max(phMin, ph - 14); rs.setProperty('--ph', ph + 'px'); unit = ph + 20 + capH; r = slack(); }
+      if (r < 0) {
+        let best = { r, S };
+        for (let v = S - .03; v > sMin - .03; v -= .03) { S = Math.max(sMin, v); const r2 = slack(); if (r2 > best.r) best = { r: r2, S }; if (r2 >= 0 || S <= sMin) break; }
+        S = best.S; r = slack();
+      }
+      return r;
+    };
+    maxK = Infinity; let room = fit();
+    // a very low, wide window: the wheel would show cards on a steep part of the arc that droop right over the credit. Keep the centre card and its two neighbours
+    // and let the farther ones dissolve sideways instead (nothing fades at the bottom).
+    if (room < 0) { maxK = 1; S = S0; ph = ph0; rs.setProperty('--ph', ph + 'px'); unit = ph + 20 + capH; room = fit(); }
+    const cyLo = top0 + unit * S / 2; let cyHi = barTop - gapV - unit * S / 2;
+    barEls.forEach((e, n) => { if (drops[n] > -1e8) cyHi = Math.min(cyHi, e.t - gapV - drops[n]); });
+    const cy = Math.max(cyLo, Math.min(cyHi, cyLo + (cyHi - cyLo) * .45));   // a little higher than the middle of the room, never glued to the title
+    wheel.style.top = (cy + R) + 'px';
+    render();
+  }
+  const norm = a => ((a + 180) % 360 + 360) % 360 - 180;
+  // the real corner quads of the visible cards (four probes inside each card)
+  function cardQuads() {
+    const out = [];
+    for (const it of items) {
+      if (it.item.style.visibility === 'hidden') continue;
+      if (!it.pr) it.pr = [[0, 0], [100, 0], [100, 100], [0, 100]].map(([x, y]) => { const d = document.createElement('i'); d.style.cssText = `position:absolute;left:${x}%;top:${y}%;width:0;height:0;visibility:hidden;pointer-events:none`; it.card.appendChild(d); return d; });
+      out.push(it.pr.map(d => { const b = d.getBoundingClientRect(); return [b.left, b.top]; }));
+    }
+    return out;
+  }
+  // the lowest pixel of the cards inside the vertical strip x0…x1 (−1e9 when no card is there)
+  function lowestIn(quads, x0, x1) {
+    const cut = (P, a, b, c) => { const o = []; for (let i = 0; i < P.length; i++) { const A = P[i], B = P[(i + 1) % P.length], fa = a * A[0] + b * A[1] + c, fb = a * B[0] + b * B[1] + c; if (fa >= 0) o.push(A); if ((fa >= 0) !== (fb >= 0)) { const t = fa / (fa - fb); o.push([A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t]); } } return o; };
+    let low = -1e9;
+    for (const q0 of quads) { const q = cut(cut(q0, 1, 0, -x0), -1, 0, x1); for (const pt of q) low = Math.max(low, pt[1]); }
+    return low;
+  }
+  function render(rest) {   // rest = the resting pose (snapped to a card, no intro offset, no zoom): layout() measures the cards in it
+    const rot = rest ? Math.round(st.rot / STEP) * STEP : st.rot, lift = rest ? 0 : st.lift, spread = rest ? 1 : st.spread, zoom = rest ? 0 : st.zoom;
+    for (const it of items) {
+      const base = norm(it.i * STEP + rot), a = base * spread, d = Math.min(1, Math.abs(base) / STEP);
+      const far = maxK === Infinity ? 1 : Math.max(0, Math.min(1, 1 - (Math.abs(base) / STEP - maxK) / .8));   // 1 = fully there, 0 = gone
+      it.item.style.visibility = Math.abs(a) < 60 && far > .02 ? 'visible' : 'hidden';
+      it.item.style.transform = `rotate(${a}deg) translateY(${-R + lift}px)`;
+      it.item.style.zIndex = String(1000 - Math.round(Math.abs(base) * 10));
+      it.card.style.setProperty('--s', (S * (1 - .08 * d) * (1 + (wide ? .08 : .3) * zoom * (1 - d))).toFixed(4));
+      it.item.style.opacity = zoom ? String((1 - .85 * zoom * d) * far) : far < 1 ? far.toFixed(3) : '';
+    }
+    if (rest) return;
+    const idx = ((Math.round(-st.rot / STEP) % N) + N) % N;
+    if (idx !== active) { const was = active; active = idx; updateActive(); if (interactive && was >= 0) { let d = idx - was; if (d > N / 2) d -= N; if (d < -N / 2) d += N; flipSound(d > 0 ? 1 : -1, .4); } }
+  }
+  function updateActive(silent) {
+    if (active < 0) return;
+    items.forEach(it => it.slot.classList.toggle('is-active', it.i === active));
+    const k = active % PATTERNS.length, p = PATTERNS[k];
+    [...dots.children].forEach((b, j) => b.setAttribute('aria-current', String(j === k)));
+    if (!silent && interactive) document.getElementById('live').textContent = `${p[lang]}, ${qty(p)} — ${k + 1} ${T[lang].of} 7`;
+  }
+  let tween = null;
+  const goTo = (rot, dur = .9) => { tween && tween.kill(); tween = gsap.to(st, { rot: Math.round(rot / STEP) * STEP, duration: still ? 0 : dur, ease: 'power3.out', onUpdate: render, onComplete: render }); };
+  // sounds: soft wind when cards move (js/sfx.js), a glass tap when a card is opened
+  let lastSfx = 0;
+  const flipSound = (dir, k, gap) => { const now = performance.now(); if (now - lastSfx < (gap == null ? 300 : gap)) return; lastSfx = now; if (window.DWSfx) DWSfx.whoosh({ dir, strength: k == null ? .55 : k }); };
+  // gesture scrolling: one wipe sets the carousel gliding, another wipe the same way speeds it up; pointing stops it on a card
+  const DR = { v: 0, dir: 0, raf: 0, last: 0, until: 0, lastW: 0 };
+  const V0 = .5, VMAX = 1.5;   // cards per second
+  const phs = () => items.map(it => it.slot.querySelector('.ph')).filter(Boolean);
+  const lean = () => {};   // cards stay flat while scrolling
+  function drift(dir) {
+    setCtx(1, 'g'); if (zoomed) setZoom(false); tween && tween.kill();
+    if (still) return step(dir);   // Reduce Motion no longer switches the glide off: it is the direct result of the person's own swipe
+    DR.v = DR.dir === dir && DR.raf ? Math.min(VMAX, DR.v * 1.25 + .12) : V0;
+    DR.dir = dir; DR.until = performance.now() + 14000;
+    flipSound(dir, .55 + .35 * DR.v / VMAX, 0); DR.lastW = performance.now();
+    lean(-dir * Math.min(18, 5 + DR.v * 3));
+    if (!DR.raf) { DR.last = performance.now(); DR.raf = requestAnimationFrame(driftTick); }
+  }
+  function driftTick(now) {
+    const dt = Math.min(.05, (now - DR.last) / 1000); DR.last = now;
+    if (now > DR.until) DR.v *= Math.pow(.3, dt);             // after a while it slows down by itself
+    if (DR.v < .3) { DR.raf = 0; return stopDrift(() => setCtx(2, 'g')); }
+    const before = active; st.rot -= DR.dir * DR.v * STEP * dt; render();
+
+    DR.raf = requestAnimationFrame(driftTick);
+  }
+  function killDrift() { if (DR.raf) cancelAnimationFrame(DR.raf); const was = !!DR.raf || DR.v > 0; DR.raf = 0; DR.v = 0; DR.dir = 0; if (was) lean(0); return was; }
+  // glide on to the next card in the direction of travel, then settle
+  function stopDrift(then) {
+    const dir = DR.dir || 1, v = DR.v; if (!killDrift()) { then && then(); return false; }
+    tween && tween.kill();
+    const target = dir > 0 ? Math.floor(st.rot / STEP + 1e-6) * STEP : Math.ceil(st.rot / STEP - 1e-6) * STEP;
+    tween = gsap.to(st, { rot: target, duration: .5 + Math.min(.4, v * .08), ease: 'power2.out', onUpdate: render, onComplete: () => { render(); then && then(); } });
+    return true;
+  }
+  const step = dir => { killDrift(); onBrowse(); if (zoomed) setZoom(false); flipSound(dir, .6, 0); goTo(Math.round(st.rot / STEP) * STEP - dir * STEP, .7); };
+  function goToPattern(k) { const cur = active % PATTERNS.length; let d = k - cur; if (d > 3) d -= 7; if (d < -3) d += 7; onBrowse(); goTo(Math.round(st.rot / STEP) * STEP - d * STEP, .8); }
+  function onCardClick(i) { if (!interactive) return; killDrift(); const off = norm(i * STEP + st.rot); if (Math.abs(off) < STEP / 2) return openPattern(); setZoom(false); onBrowse(); goTo(st.rot - off, .8); }
+  function openPattern() {
+    if (window.DWSfx) DWSfx.click();
+    const p = PATTERNS[active % PATTERNS.length];
+    track('pattern_selected', { pattern: p.id, input: gestures ? 'gestures' : 'mouse', language: lang });
+    if (!reduce) gsap.fromTo(items[active].slot, { y: 0 }, { y: -12, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' });
+    clearTimeout(openPattern._go); openPattern._go = setTimeout(() => { const u = `game.html?p=${p.id}&lang=${lang}`; if (!DWShell.open(u)) location.href = u; }, still ? 0 : 550);
+  }
+  document.getElementById('next').onclick = () => step(1);
+  document.getElementById('prev').onclick = () => step(-1);
+
+  let pid = null, dragging = false, moved = false, lastX = 0, lastT = 0, vel = 0, startX = 0;
+  stage.addEventListener('pointerdown', e => { if (!interactive || e.button > 0) return; killDrift(); dragging = true; moved = false; startX = lastX = e.clientX; lastT = performance.now(); vel = 0; pid = e.pointerId; tween && tween.kill(); });
+  stage.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const now = performance.now(), dx = e.clientX - lastX, dt = Math.max(1, now - lastT);
+    if (!moved && Math.abs(e.clientX - startX) > 4) { moved = true; onBrowse(); try { stage.setPointerCapture(pid); } catch(_){} stage.classList.add('dragging'); }
+    const dDeg = dx / R * 180 / Math.PI; st.rot += dDeg; vel = .8 * vel + .2 * (dDeg / dt * 1000);
+    lastX = e.clientX; lastT = now; render();
+  });
+  const end = e => { if (!dragging) return; dragging = false; stage.classList.remove('dragging'); try { stage.releasePointerCapture(e.pointerId); } catch(_){} goTo(st.rot + vel * .3, 1.1); setTimeout(() => moved = false, 0); };
+  stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+  let wt = null;
+  addEventListener('wheel', e => { if (!interactive) return; e.preventDefault(); killDrift(); if (e.ctrlKey) { if (Math.abs(e.deltaY) > 2) setZoom(e.deltaY < 0); return; } onBrowse(); const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; tween && tween.kill(); st.rot -= d * .03; render(); clearTimeout(wt); wt = setTimeout(() => goTo(st.rot, .6), 120); }, { passive: false });
+  // ← → pressed during the intro are queued and applied the moment it ends (they used to be dropped)
+  let introOn = false, keyQ = 0;
+  function flushKeys() { const n = Math.max(-3, Math.min(3, keyQ)); keyQ = 0; if (!n) return; killDrift(); onBrowse(); if (zoomed) setZoom(false); flipSound(n > 0 ? 1 : -1, .6, 0); goTo(Math.round(st.rot / STEP) * STEP - n * STEP, .7 + .1 * (Math.abs(n) - 1)); }
+  addEventListener('keydown', e => {
+    if (!interactive) { if (introOn && onb.hidden && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { keyQ += e.key === 'ArrowRight' ? 1 : -1; e.preventDefault(); } return; }
+    const tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+    else if ((e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь') && !e.metaKey && !e.ctrlKey) toggleSound();
+    else if (e.key === 'Enter' && tag !== 'BUTTON') openPattern();
+  });
+
+  function intro() {
+    if (reduce || still) { interactive = true; render(); if (camStartLater) { camStartLater = false; DWHands.start(); } return; }
+    introOn = true;
+    const final = st.rot; st.spread = 0; st.rot = final - STEP * 2; st.lift = 220; render();   // v27: the cards spin in from two positions back again (as in v5–v24)
+    const slots = items.map(it => it.slot), labels = slots.map(slot => slot.querySelector('.cap'));
+    gsap.set(slots, { opacity: 0, y: 70, rotation: () => gsap.utils.random(-10, 10) });
+    gsap.set(labels, { opacity: 0 });
+    const uis = fromCam ? '.ui:not(.dock)' : '.ui';
+    gsap.set(uis, { opacity: 0 });
+    // cards pile up, then fan out. No tap sits behind this yet, so the audio context is still asleep on Safari (desktop or
+    // mobile — it never auto-resumes there, unlike Chrome's engagement-based allowance); give it until the person's first
+    // real tap or swipe (v39: was 400 ms, dropped almost every time here) rather than the ordinary short grace window.
+    if (window.DWSfx) { DWSfx.shuffle({ dur: .9, wait: 4000 }); setTimeout(() => DWSfx.whoosh({ dir: 1, strength: .45, wait: 3200 }), 850); }
+    gsap.timeline({ onComplete: () => { interactive = true; introOn = false; flushKeys(); if (layoutLater) { layoutLater = false; layout(); } if (camStartLater) { camStartLater = false; DWHands.start(); } } })
+      .to(slots, { opacity: 1, y: 0, duration: .7, ease: 'power3.out', stagger: { each: .03, from: 'center' } }, .1)
+      .to(st, { lift: 0, duration: .9, ease: 'power3.out', onUpdate: render }, .1)
+      .to(st, { spread: 1, duration: 1.4, ease: 'power3.inOut', onUpdate: render }, .75)
+      .to(st, { rot: final, duration: 1.6, ease: 'power3.inOut', onUpdate: render }, .75)
+      .to(slots, { rotation: 0, duration: 1.2, ease: 'power3.inOut' }, .75)
+      .to(labels, { opacity: 1, duration: .35, ease: 'power2.out', clearProps: 'opacity' }, 2.1)   // names, counts and «Грати» appear only once the cards stand apart
+      .to(uis, { opacity: 1, duration: .5, ease: 'power3.out', stagger: .04, clearProps: 'opacity' }, .05);   // header, title and hints are there from the start — never a «broken» frame
+  }
+  // ---- onboarding: first visit → explain the camera before the browser asks ----
+  const onb = document.getElementById('onb');
+  addEventListener('keydown', e => {
+    if (onb.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); document.getElementById('onbMouse').click(); return; }
+    if (e.key !== 'Tab') return;
+    const focusable = [...onb.querySelectorAll('button:not([disabled]),[href],[tabindex]:not([tabindex="-1"])')].filter(el => !el.hidden && el.offsetParent !== null);
+    if (!focusable.length) return;
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (!onb.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }, true);
+  function showOnb() {
+    // the demo slides by exactly three cards per loop, so the track must stay wider than the strip
+    // even at its furthest shift — otherwise a gap opens on the right edge
+    const tr = onb.querySelector('.strip .track');
+    if (!tr.children.length) {
+      const period = 106 * 3, w = tr.parentElement.clientWidth || 900;
+      const copies = Math.ceil((w + period * 2) / period) + 1;
+      for (let c = 0; c < copies; c++) PATTERNS.slice(0, 3).forEach(p => { const im = new Image(); im.src = 'img/' + p.id + '.webp'; im.alt = ''; im.loading = 'eager'; tr.appendChild(im); });
+    }
+    onb.hidden = false; onbSet('intro'); document.body.classList.add('onb-on');
+    // (v28: the tracker is warmed a moment after the first paint — see the preloader block at the end — and again here on hover / touch as a fallback)
+    { const b = document.getElementById('onbCam'), w = () => { if (window.DWHands && DWHands.warm && !Q.has('shot')) DWHands.warm(); };
+      ['pointerenter', 'touchstart'].forEach(ev => b.addEventListener(ev, w, { once: true, passive: true })); }
+    if (!reduce) gsap.fromTo(onb.querySelector('.ocard'), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out', clearProps: 'all' });
+    setTimeout(() => document.getElementById('onbCam').focus(), 80);
+  }
+  function hideOnb() { onb.hidden = true; document.body.classList.remove('onb-on'); clearTimeout(onbSlowT); clearTimeout(onbDoneT); onbPhase = 'intro'; onb.querySelectorAll('.check video').forEach(v => v.remove()); }
+  // the first screen walks through the camera start in place: permission → loading → "show your palm" → "I see your hand".
+  // Nobody lands in the gallery waving at a camera that cannot see them.
+  let onbPhase = 'intro', onbSlowT = 0, onbDoneT = 0;
+  function onbSet(ph) {
+    onbPhase = ph; const o = T[lang].onb[ph] || T[lang].onb.intro;
+    onb.querySelector('.ocard').dataset.phase = ph;
+    document.getElementById('onbT').innerHTML = o[0]; document.getElementById('onbCapP').textContent = o[1];
+    document.getElementById('onbCamT').textContent = o[2]; document.getElementById('onbCam').disabled = !!o[3]; document.getElementById('onbSt').textContent = o[4];
+  }
+  function onbDone() { if (onb.hidden) return; hideOnb(); intro(); }
+  function onbState(state) {
+    if (onb.hidden || onbPhase === 'intro') return;
+    if (state === 'ask' || state === 'loading') onbSet(state);
+    else if (state === 'search' || state === 'lost') { if (onbPhase !== 'search' && onbPhase !== 'slow' && onbPhase !== 'found') { onbSet('search'); clearTimeout(onbSlowT); onbSlowT = setTimeout(() => { if (onbPhase === 'search') onbSet('slow'); }, 8000); } }
+    else if (state === 'tracking') { if (onbPhase !== 'found') { clearTimeout(onbSlowT); onbSet('found'); if (window.DWSfx) DWSfx.click('tock'); clearTimeout(onbDoneT); onbDoneT = setTimeout(onbDone, 1300); } }
+    else if (state === 'blocked') { clearTimeout(onbSlowT); onbSet('blocked'); }
+    else if (state === 'nocam' || state === 'error') { clearTimeout(onbSlowT); onbSet('nocam'); }
+  }
+  if (window.DWHands) {
+    DWHands.on('state', ({ state }) => onbState(state));
+    DWHands.on('video', v => { if (onb.hidden) return; const box = document.getElementById('onbCheck'); box.querySelectorAll('video').forEach(x => x.remove()); const m = document.createElement('video'); m.muted = true; m.playsInline = true; m.autoplay = true; m.srcObject = v.srcObject; box.prepend(m); m.play().catch(() => {}); });
+  }
+  document.getElementById('onbCam').onclick = () => {
+    if (window.DWSfx) DWSfx.unlock();
+    if (onbPhase === 'found' || onbPhase === 'slow') return onbDone();
+    store.set('domino.choice', 'camera'); sess.set('domino.coach.done.gest', ''); coachStep = 0;
+    if (!window.DWHands || Q.has('shot')) { setGestures(true); return onbDone(); }   // no tracker in this build: straight to the gallery
+    onbSet('ask'); setGestures(true);
+  };
+  document.getElementById('onbMouse').onclick = () => { hideOnb(); if (window.DWSfx) DWSfx.unlock(); store.set('domino.choice', 'mouse'); sess.set('domino.coach.done.mouse', ''); coachStep = 0; setGestures(false); intro(); };
+  gsap.set(items.map(it => it.slot), { xPercent: -50, yPercent: -50 });
+  addEventListener('resize', layout);
+  // the title and the hint card change size after the first paint (web fonts swap in, the hint text re-wraps): lay the cards out again then, so they never sit on a stale measurement
+  { let again = 0; const relayout = () => { cancelAnimationFrame(again); again = requestAnimationFrame(layout); };
+    if (document.fonts) { document.fonts.ready.then(relayout); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', relayout); }
+    if (window.ResizeObserver) { const ro = new ResizeObserver(relayout); const hero = document.querySelector('.hero'), dk = document.getElementById('dock'); if (hero) ro.observe(hero); if (dk) ro.observe(dk); } }
+  const fromCam = Q.get('from') === 'cam';
+  const needOnb = !store.get('domino.choice') && !Q.has('shot') && !Q.has('gest') && !Q.has('static') && !fromCam;
+  // v39: a returning hands-free visitor's tracker is cold here (model + wasm not yet loaded). Starting it right away
+  // raced the gallery's card-fan-in intro for the same main thread/GPU — on a weaker phone that dropped the intro's
+  // frames (it looked frozen in its stacked starting pose, then jumped straight to rest) and made its shuffle/whoosh
+  // miss the brief window sfx.js waits for the audio context to wake. A first-time visitor's camera is already warm
+  // by intro() (it started back in the onboarding step), so only THIS cold-start case is deferred.
+  const deferCam = gestures && !needOnb && !fromCam && !Q.has('gest') && !Q.has('static');
+  setGestures(gestures, deferCam ? 'defer' : (fromCam || Q.has('gest') || Q.has('static')) ? 'instant' : undefined);
+  if (gestures && how0 === 'blocked') setCam('blocked');
+  else if (gestures && Q.get('cam')) setCam(Q.get('cam'));
+  if (Q.has('step')) { coachOpen = true; coachStep = +Q.get('step'); renderCoach(); }
+  if (Q.has('zoom')) { zoomed = true; st.zoom = 1; document.body.classList.add('zoomed'); }
+  if (Q.has('shot')) document.body.classList.add('shot');
+  if (Q.has('demo')) document.body.classList.add('demo-on');
+  if (Q.has('demo')) demoT.click();
+  applyLang(); layout();
+  if (needOnb) { render(); showOnb(); if (Q.get('onb')) onbSet(Q.get('onb')); }   // the cards wait behind the veil; the fill animation plays on the choice
+  else intro();
+  // the preloader leaves once the first cards' pictures are in (or after 1.8 s at most) — never a long empty beige screen
+  { const R = () => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('ready')));
+    const wait = [...document.images].filter(im => !im.complete).map(im => new Promise(r => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }));
+    Promise.race([Promise.all(wait), new Promise(r => setTimeout(r, 1800))]).then(R);
+    // v28: the first screen ASKS about gestures, so the tracker (model + library + wasm, ≈18 MB, cached after the first time) starts downloading as soon as the page is
+    // painted — by the time «Увімкнути жести» is pressed it is usually there. On phones hover does not exist, so waiting for it made the camera start slow. Skipped on «save data» / 2G–3G.
+    if (needOnb) { const c = navigator.connection || {}, slow = c.saveData || /(^|-)[23]g$/.test(c.effectiveType || '');
+      if (!slow) setTimeout(() => { if (window.DWHands && DWHands.warm && !onb.hidden) DWHands.warm(); }, 900); } }
+})();
+</script>
+</body>
+</html>

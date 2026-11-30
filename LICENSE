@@ -1,0 +1,11 @@
+Copyright (c) 2026 Anastasiia Saprykina. All rights reserved.
+
+This repository is published for viewing only, as part of the author's portfolio.
+
+No permission is granted to copy, modify, merge, publish, distribute, sublicense
+or sell any part of it — code, design, images, sounds or text — without the
+author's prior written permission.
+
+Third-party components keep their own licences:
+- MediaPipe (vendor/mediapipe/, models/) — Apache License 2.0, Google LLC.
+- three.js (bundled in js/domino-app.js) — MIT License, three.js authors.
